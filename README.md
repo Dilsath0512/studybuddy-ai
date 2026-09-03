@@ -1,36 +1,95 @@
-# 📚 StudyBuddy AI
+# StudyBuddy AI
 
-> **Your AI Study Companion & Notes Summarizer** — Turn lectures, PDFs, and study notes into instant summaries, key concept breakdowns, and active recall quizzes in seconds.
+> An intelligent study assistant and note synthesis platform. Convert lecture slides, PDFs, and study notes into structured summaries, key concept breakdowns, and active recall quizzes in seconds.
 
-🌐 **Live Website**: [https://stdybuddy.netlify.app/](https://stdybuddy.netlify.app/)
+**Live Application**: [https://stdybuddy.netlify.app/](https://stdybuddy.netlify.app/)
 
 ---
 
-## ✨ Key Features
+## Overview
 
-| Feature | Description |
+StudyBuddy AI streamlines academic preparation by transforming unstructured study material into high-retention study aids. Built with Next.js App Router and powered by Google Gemini, the platform provides automated document parsing, synthesis, and interactive self-testing.
+
+---
+
+## Key Capabilities
+
+| Capability | Description |
 |---|---|
-| 📤 **Multi-Format Upload** | Drag-and-drop or browse PDF, DOCX, or TXT lecture notes (up to 10 MB) |
-| 🦉 **Pixar Mascot AI Reading Animation** | Delightful scholar mascot animation with real-time percentage & rotating student study tips |
-| 📖 **Structured Summary** | Concise, high-retention summary of your notes & textbook chapters |
-| 🔑 **High-Yield Key Points** | Core concepts, formulas, and definitions highlighted for quick revision |
-| 🧠 **Active Recall Quizzes** | Interactive multiple-choice questions with instant explanations & score screen |
-| 🔐 **Real Firebase & Account Auth** | Google Popup Sign-in, email/password registration, and student workspace |
-| ⚡ **Netlify-Style Splash Transition** | Cinematic loading & route transition animations |
-| 🌙 **Adaptive Dark & Light Mode** | Sleek Studley sunset theme with ambient glow backgrounds |
-| 📥 **1-Click Export** | Download clean summaries and quizzes for offline study |
-| 🔒 **100% Private & Free** | In-memory processing with zero permanently stored documents |
+| **Multi-Format Processing** | Supports PDF, DOCX, and TXT document ingestion up to 10 MB. |
+| **Document Synthesis** | Generates concise, structured summaries highlighting critical principles. |
+| **High-Yield Concept Extraction** | Isolates core definitions, formulas, and testable concepts. |
+| **Active Recall Testing** | Generates interactive multiple-choice quizzes with instant reasoning. |
+| **Authentication System** | Supports Google authentication via Firebase and email/password access. |
+| **Client-Side Data Privacy** | In-memory processing ensures documents are not permanently stored on servers. |
+| **Offline Export** | Exports summaries and questions into formatted text files for revision. |
+| **Adaptive Theme System** | Full support for dark and light interface modes. |
 
 ---
 
-## 🚀 Quick Start
+## Technical Architecture
+
+- **Frontend Framework**: Next.js 16 (App Router)
+- **Styling Architecture**: Vanilla CSS and Tailwind CSS design tokens
+- **AI Core**: Google Gemini 3.6 Flash / 1.5 Flash via `@google/generative-ai`
+- **Authentication**: Firebase Client SDK & full-stack user session management
+- **Document Parsing**: `pdf-parse` (v1.1.1) and `mammoth` (DOCX extraction)
+- **Iconography**: Lucide React
+- **Deployment & Hosting**: Netlify
+
+---
+
+## Project Structure
+
+```
+studybuddy-ai/
+├── app/
+│   ├── api/
+│   │   ├── auth/              # Authentication and user registration endpoints
+│   │   ├── process/           # In-memory document extraction and Gemini AI processing
+│   │   └── stats/             # Real-time platform usage metrics
+│   ├── dashboard/             # Authenticated student workspace
+│   ├── history/               # Saved study sessions
+│   ├── study/                 # Interactive study and quiz viewer
+│   ├── globals.css            # Design tokens, theme variables, and keyframe animations
+│   ├── layout.js              # Root application layout with providers
+│   └── page.js                # Public landing showcase
+│
+├── components/
+│   ├── AuthContext.js         # Global authentication state management
+│   ├── AuthModal.js           # Authentication modal with password visibility toggle
+│   ├── FileUpload.js          # Drag-and-drop document upload interface
+│   ├── LoadingSkeleton.js     # AI reading and document analysis animation
+│   ├── Navbar.js              # Top navigation bar with theme and session controls
+│   ├── ProductMockup.js       # Interactive interactive landing page preview
+│   ├── QuizCard.js            # Active recall multiple-choice testing component
+│   ├── RouteProgressBar.js    # Global route transition indicator
+│   ├── SplashTransition.js    # Full-screen transition splash screen
+│   └── SummaryCard.js         # Structured document summary display
+│
+├── lib/
+│   ├── firebase.js            # Firebase SDK configuration
+│   ├── gemini.js              # Gemini API client with exponential backoff retries
+│   ├── parseFile.js           # Text extraction utilities for PDF, DOCX, and TXT
+│   └── usersDb.js             # Local user storage layer
+│
+├── public/                    # Static assets and mascot graphics
+└── next.config.mjs            # Next.js bundler and external package configuration
+```
+
+---
+
+## Local Development Setup
 
 ### 1. Prerequisites
-- [Node.js](https://nodejs.org/) v18 or higher
-- A **Gemini API key** from [Google AI Studio](https://aistudio.google.com/)
-- (Optional) **Firebase project** for Google Authentication
 
-### 2. Clone & Install
+- Node.js (v18.0.0 or higher)
+- npm or yarn package manager
+- Google Gemini API Key from [Google AI Studio](https://aistudio.google.com/)
+
+### 2. Installation
+
+Clone the repository and install project dependencies:
 
 ```bash
 git clone https://github.com/Dilsath0512/studybuddy-ai.git
@@ -38,14 +97,15 @@ cd studybuddy-ai
 npm install
 ```
 
-### 3. Configure Environment Variables
+### 3. Environment Configuration
 
-Create a `.env.local` file in the root directory:
+Create a `.env.local` file in the project root:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
+# Required: Google Gemini API Key
+GEMINI_API_KEY=your_gemini_api_key_here
 
-# Optional: Firebase Authentication keys
+# Optional: Firebase Authentication Configuration
 NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=studybuddy-2bcab.firebaseapp.com
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=studybuddy-2bcab
@@ -54,24 +114,33 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=791808384306
 NEXT_PUBLIC_FIREBASE_APP_ID=your_firebase_app_id
 ```
 
-### 4. Run Locally
+### 4. Running the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Navigate to `http://localhost:3000` in your web browser.
 
 ---
 
-## 🌐 Deployment
+## Production Build
 
-### 🟢 Deploy to Netlify (Current Live Platform)
+To test and build the production bundle locally:
 
-1. Push your project to **GitHub**.
-2. Go to [Netlify Dashboard](https://app.netlify.com/) ➔ Click **"Add new site"** ➔ **"Import an existing project"**.
-3. Select your GitHub repository: `Dilsath0512/studybuddy-ai`.
-4. Add your Environment Variables in **Site configuration ➔ Environment variables**:
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## Deployment Guide
+
+### Netlify Deployment
+
+1. Connect the GitHub repository `Dilsath0512/studybuddy-ai` to Netlify.
+2. Under **Site configuration > Environment variables**, configure:
    - `GEMINI_API_KEY`
    - `NEXT_PUBLIC_FIREBASE_API_KEY`
    - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
@@ -79,23 +148,18 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
    - `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
    - `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
    - `NEXT_PUBLIC_FIREBASE_APP_ID`
-5. Click **"Deploy Site"** — your live site is ready at [https://stdybuddy.netlify.app/](https://stdybuddy.netlify.app/)!
+3. Trigger deploy.
 
 ---
 
-## 🛠️ Tech Stack
+## Privacy and Data Handling
 
-- **Framework**: Next.js 16 (App Router)
-- **Styling**: Vanilla CSS & Tailwind CSS Tokens
-- **AI Model**: Google Gemini 3.6 Flash / 1.5 Flash via `@google/generative-ai`
-- **Authentication**: Firebase Client SDK (Google Auth) + Full-Stack Local DB
-- **Document Parsing**: `pdf-parse` v1.1.1 & `mammoth`
-- **Icons**: Lucide React
-- **Hosting**: Netlify
+- Uploaded files are processed exclusively in-memory during request execution.
+- No raw files or uploaded documents are stored permanently on backend servers.
+- Session history and generated quizzes are persisted locally in the client browser storage.
 
 ---
 
-## 📝 Student Privacy Note
+## License
 
-- **Your documents are private**: Document text is parsed in-memory and processed strictly for generating your summary & quiz.
-- **Notes history is stored locally in your browser** for complete privacy.
+This project is licensed under the MIT License.
