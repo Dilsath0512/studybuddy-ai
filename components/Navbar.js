@@ -106,6 +106,7 @@ export default function Navbar() {
 
           <Link
             href="/history"
+            className="hide-on-mobile"
             style={{
               padding: '6px 14px',
               borderRadius: '8px',
@@ -307,6 +308,7 @@ export default function Navbar() {
               </button>
               <button
                 onClick={openAuth}
+                className="btn-get-started"
                 style={{
                   padding: '7px 16px',
                   borderRadius: '8px',
@@ -321,6 +323,7 @@ export default function Navbar() {
                   alignItems: 'center',
                   gap: '5px',
                   transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'translateY(-1px)';

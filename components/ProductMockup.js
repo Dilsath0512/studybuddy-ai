@@ -67,8 +67,9 @@ export default function ProductMockup() {
       <div
         style={{
           display: 'flex',
-          padding: '8px 16px',
-          gap: '8px',
+          padding: '8px 12px',
+          gap: '6px',
+          flexWrap: 'wrap',
           borderBottom: '1px solid var(--border)',
           backgroundColor: 'var(--surface)',
         }}
