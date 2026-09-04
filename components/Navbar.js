@@ -72,6 +72,7 @@ export default function Navbar() {
             <GraduationCap size={19} color="#FFFFFF" strokeWidth={2.4} />
           </div>
           <span
+            className="logo-text"
             style={{
               fontWeight: 800,
               fontSize: '17px',

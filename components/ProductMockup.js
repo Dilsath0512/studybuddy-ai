@@ -44,31 +44,34 @@ export default function ProductMockup() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '12px 18px',
+          padding: '10px 14px',
           borderBottom: '1px solid var(--border)',
           backgroundColor: 'var(--surface-2)',
+          flexWrap: 'wrap',
+          gap: '8px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-          <div style={{ display: 'flex', gap: '6px' }}>
-            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#EF4444', opacity: 0.8 }} />
-            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#F59E0B', opacity: 0.8 }} />
-            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10B981', opacity: 0.8 }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+          <div style={{ display: 'flex', gap: '5px' }}>
+            <div style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#EF4444', opacity: 0.8 }} />
+            <div style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#F59E0B', opacity: 0.8 }} />
+            <div style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#10B981', opacity: 0.8 }} />
           </div>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '6px',
-              marginLeft: '6px',
-              padding: '2px 8px',
+              gap: '5px',
+              marginLeft: '4px',
+              padding: '2px 7px',
               borderRadius: '6px',
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
               overflow: 'hidden',
+              maxWidth: '190px',
             }}
           >
-            <FileText size={12} color="#FF6B2C" />
+            <FileText size={11} color="#FF6B2C" />
             <span
               style={{
                 fontSize: '11px',
@@ -77,22 +80,21 @@ export default function ProductMockup() {
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
-                maxWidth: '180px',
               }}
             >
-              Cellular_Biology_Ch4.pdf
+              Biology_Notes_Ch4.pdf
             </span>
-            <span style={{ fontSize: '10px', color: 'var(--text-subtle)' }}>• 8 pages</span>
+            <span style={{ fontSize: '10px', color: 'var(--text-subtle)', flexShrink: 0 }}>• 8p</span>
           </div>
         </div>
 
         {/* AI Status Badge */}
         <div
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: '5px',
-            padding: '3px 9px',
+            gap: '4px',
+            padding: '2px 8px',
             borderRadius: '9999px',
             backgroundColor: 'rgba(16, 185, 129, 0.12)',
             border: '1px solid rgba(16, 185, 129, 0.28)',
@@ -101,14 +103,14 @@ export default function ProductMockup() {
         >
           <span
             style={{
-              width: '6px',
-              height: '6px',
+              width: '5px',
+              height: '5px',
               borderRadius: '50%',
               backgroundColor: 'var(--success)',
-              boxShadow: '0 0 8px rgba(16, 185, 129, 0.8)',
+              boxShadow: '0 0 6px rgba(16, 185, 129, 0.8)',
             }}
           />
-          <span style={{ fontSize: '10px', color: 'var(--success)', fontWeight: 600, letterSpacing: '0.02em' }}>
+          <span style={{ fontSize: '10px', color: 'var(--success)', fontWeight: 600 }}>
             Google Gemini AI
           </span>
         </div>
@@ -120,20 +122,22 @@ export default function ProductMockup() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '7px 18px',
+          padding: '6px 14px',
           backgroundColor: 'var(--surface-2)',
           borderBottom: '1px solid var(--border)',
           fontSize: '11px',
           color: 'var(--text-muted)',
+          flexWrap: 'wrap',
+          gap: '6px',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             <Check size={12} color="var(--success)" strokeWidth={2.5} />
             Analysis Complete
           </span>
           <span style={{ color: 'var(--border)' }}>|</span>
-          <span>1,420 words synthesized</span>
+          <span>1,420 words</span>
         </div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#FF6B2C', fontWeight: 600 }}>
           <BarChart3 size={12} />
@@ -141,14 +145,17 @@ export default function ProductMockup() {
         </div>
       </div>
 
-      {/* ── Tab Selector ── */}
+      {/* ── Tab Selector (Horizontally scrollable for mobile) ── */}
       <div
         style={{
           display: 'flex',
-          padding: '8px 14px',
+          padding: '8px 10px',
           gap: '6px',
           borderBottom: '1px solid var(--border)',
           backgroundColor: 'var(--surface)',
+          overflowX: 'auto',
+          WebkitOverflowScrolling: 'touch',
+          scrollbarWidth: 'none',
         }}
       >
         {[
@@ -162,10 +169,10 @@ export default function ProductMockup() {
               key={id}
               onClick={() => setActiveTab(id)}
               style={{
-                display: 'flex',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
+                gap: '5px',
+                padding: '6px 10px',
                 borderRadius: '8px',
                 border: isActive ? '1px solid rgba(255, 107, 44, 0.4)' : '1px solid transparent',
                 background: isActive
@@ -176,6 +183,8 @@ export default function ProductMockup() {
                 fontWeight: isActive ? 700 : 500,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
+                flexShrink: 0,
+                whiteSpace: 'nowrap',
               }}
             >
               <Icon size={12} strokeWidth={isActive ? 2.2 : 1.8} />
@@ -412,16 +421,18 @@ export default function ProductMockup() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '8px 16px',
+          padding: '8px 14px',
           borderTop: '1px solid var(--border)',
           backgroundColor: 'var(--surface-2)',
           fontSize: '10px',
           color: 'var(--text-subtle)',
+          flexWrap: 'wrap',
+          gap: '6px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
           <Sparkles size={11} color="#FF6B2C" />
-          <span>Processed in 1.4s · Secure In-Memory Buffer</span>
+          <span>Processed in 1.4s · Secure In-Memory</span>
         </div>
         <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>Interactive Demo</span>
       </div>

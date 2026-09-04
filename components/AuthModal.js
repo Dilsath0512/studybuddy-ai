@@ -163,10 +163,12 @@ export default function AuthModal() {
         style={{
           width: '100%',
           maxWidth: '430px',
+          maxHeight: '92vh',
+          overflowY: 'auto',
           borderRadius: '22px',
           border: '1px solid var(--border)',
           backgroundColor: 'var(--surface)',
-          padding: '32px 28px 24px',
+          padding: '28px 22px 22px',
           boxShadow: '0 25px 60px -12px rgba(0, 0, 0, 0.6), 0 0 45px rgba(255, 107, 44, 0.15)',
           position: 'relative',
           animation: 'modalZoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)',

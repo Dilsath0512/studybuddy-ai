@@ -184,7 +184,7 @@ export default function HomePage() {
             </p>
 
             {/* Action Buttons */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '32px' }}>
+            <div className="hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '32px' }}>
               <button
                 onClick={handleStartLearning}
                 style={{
