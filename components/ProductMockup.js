@@ -1,13 +1,23 @@
 /**
  * ProductMockup.js
- * Interactive live preview card matching modern study SaaS mockups.
- * Shows active note summarization & quiz feedback in real-time.
+ * Interactive SaaS-grade product preview showing live note summarization,
+ * concept breakdown, and active recall quiz feedback.
  */
 
 'use client';
 
 import { useState } from 'react';
-import { FileText, CheckCircle2, Sparkles, BrainCircuit, ListChecks, Zap, Globe2 } from 'lucide-react';
+import {
+  FileText,
+  CheckCircle2,
+  Sparkles,
+  BrainCircuit,
+  ListChecks,
+  Zap,
+  Tag,
+  Check,
+  BarChart3
+} from 'lucide-react';
 
 export default function ProductMockup() {
   const [activeTab, setActiveTab] = useState('summary');
@@ -17,17 +27,18 @@ export default function ProductMockup() {
     <div
       style={{
         width: '100%',
-        maxWidth: '520px',
+        maxWidth: '540px',
         borderRadius: '20px',
         border: '1px solid var(--border)',
         backgroundColor: 'var(--surface)',
         boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 35px rgba(255, 107, 44, 0.12)',
         overflow: 'hidden',
         position: 'relative',
+        transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
       }}
       className="animate-fade-in-up"
     >
-      {/* Window Header */}
+      {/* ── Realistic SaaS Window Header ── */}
       <div
         style={{
           display: 'flex',
@@ -38,159 +49,297 @@ export default function ProductMockup() {
           backgroundColor: 'var(--surface-2)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#EF4444', opacity: 0.8 }} />
-          <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#F59E0B', opacity: 0.8 }} />
-          <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10B981', opacity: 0.8 }} />
-          <span style={{ fontSize: '11px', color: 'var(--text-subtle)', marginLeft: '8px', fontWeight: 500 }}>
-            Cellular_Biology_Chapter4.pdf
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+          <div style={{ display: 'flex', gap: '6px' }}>
+            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#EF4444', opacity: 0.8 }} />
+            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#F59E0B', opacity: 0.8 }} />
+            <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10B981', opacity: 0.8 }} />
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              marginLeft: '6px',
+              padding: '2px 8px',
+              borderRadius: '6px',
+              backgroundColor: 'var(--surface)',
+              border: '1px solid var(--border)',
+              overflow: 'hidden',
+            }}
+          >
+            <FileText size={12} color="#FF6B2C" />
+            <span
+              style={{
+                fontSize: '11px',
+                color: 'var(--text)',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                maxWidth: '180px',
+              }}
+            >
+              Cellular_Biology_Ch4.pdf
+            </span>
+            <span style={{ fontSize: '10px', color: 'var(--text-subtle)' }}>• 8 pages</span>
+          </div>
         </div>
 
+        {/* AI Status Badge */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '4px',
-            padding: '2px 8px',
+            gap: '5px',
+            padding: '3px 9px',
             borderRadius: '9999px',
             backgroundColor: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.25)',
+            border: '1px solid rgba(16, 185, 129, 0.28)',
+            flexShrink: 0,
           }}
         >
-          <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'var(--success)' }} />
-          <span style={{ fontSize: '10px', color: 'var(--success)', fontWeight: 600 }}>Gemini 3.6 Active</span>
+          <span
+            style={{
+              width: '6px',
+              height: '6px',
+              borderRadius: '50%',
+              backgroundColor: 'var(--success)',
+              boxShadow: '0 0 8px rgba(16, 185, 129, 0.8)',
+            }}
+          />
+          <span style={{ fontSize: '10px', color: 'var(--success)', fontWeight: 600, letterSpacing: '0.02em' }}>
+            Google Gemini AI
+          </span>
         </div>
       </div>
 
-      {/* Internal Mini-Nav */}
+      {/* ── Document Analysis Metadata Bar ── */}
       <div
         style={{
           display: 'flex',
-          padding: '8px 12px',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '7px 18px',
+          backgroundColor: 'var(--surface-2)',
+          borderBottom: '1px solid var(--border)',
+          fontSize: '11px',
+          color: 'var(--text-muted)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <Check size={12} color="var(--success)" strokeWidth={2.5} />
+            Analysis Complete
+          </span>
+          <span style={{ color: 'var(--border)' }}>|</span>
+          <span>1,420 words synthesized</span>
+        </div>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#FF6B2C', fontWeight: 600 }}>
+          <BarChart3 size={12} />
+          High Retention
+        </div>
+      </div>
+
+      {/* ── Tab Selector ── */}
+      <div
+        style={{
+          display: 'flex',
+          padding: '8px 14px',
           gap: '6px',
-          flexWrap: 'wrap',
           borderBottom: '1px solid var(--border)',
           backgroundColor: 'var(--surface)',
         }}
       >
         {[
-          { id: 'summary', label: 'Summary', icon: FileText },
-          { id: 'keypoints', label: 'Key Points', icon: ListChecks },
-          { id: 'quiz', label: 'Active Quiz', icon: BrainCircuit },
-        ].map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            onClick={() => setActiveTab(id)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '6px 12px',
-              borderRadius: '8px',
-              border: 'none',
-              background: activeTab === id ? 'linear-gradient(135deg, #FF6B2C 0%, #FF3D00 100%)' : 'var(--surface-2)',
-              color: activeTab === id ? '#FFFFFF' : 'var(--text-muted)',
-              fontSize: '11px',
-              fontWeight: 600,
-              cursor: 'pointer',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            <Icon size={12} />
-            {label}
-          </button>
-        ))}
+          { id: 'summary', label: 'Summary', icon: FileText, count: '3 min read' },
+          { id: 'keypoints', label: 'Key Takeaways', icon: ListChecks, count: '4 points' },
+          { id: 'quiz', label: 'Active Recall Quiz', icon: BrainCircuit, count: '1 of 5' },
+        ].map(({ id, label, icon: Icon, count }) => {
+          const isActive = activeTab === id;
+          return (
+            <button
+              key={id}
+              onClick={() => setActiveTab(id)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                border: isActive ? '1px solid rgba(255, 107, 44, 0.4)' : '1px solid transparent',
+                background: isActive
+                  ? 'linear-gradient(135deg, rgba(255, 107, 44, 0.15) 0%, rgba(255, 61, 0, 0.08) 100%)'
+                  : 'var(--surface-2)',
+                color: isActive ? '#FF6B2C' : 'var(--text-muted)',
+                fontSize: '11px',
+                fontWeight: isActive ? 700 : 500,
+                cursor: 'pointer',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <Icon size={12} strokeWidth={isActive ? 2.2 : 1.8} />
+              <span>{label}</span>
+              <span
+                style={{
+                  fontSize: '9px',
+                  padding: '1px 5px',
+                  borderRadius: '4px',
+                  backgroundColor: isActive ? 'rgba(255, 107, 44, 0.2)' : 'var(--border)',
+                  color: isActive ? '#FF6B2C' : 'var(--text-subtle)',
+                  fontWeight: 600,
+                }}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Preview Content Body */}
-      <div style={{ padding: '20px 22px', minHeight: '230px' }}>
+      {/* ── Content View Area ── */}
+      <div style={{ padding: '18px 20px', minHeight: '235px' }}>
+        {/* SUMMARY TAB */}
         {activeTab === 'summary' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)' }}>
-                Mitochondrial ATP Synthesis & Cellular Respiration
-              </span>
-              <span style={{ fontSize: '10px', color: '#FF6B2C', fontWeight: 600 }}>240 words</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }} className="animate-fade-in-up">
+            {/* Concept Tags */}
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {['Oxidative Phosphorylation', 'ATP Synthase', 'Proton Motive Force'].map((concept) => (
+                <span
+                  key={concept}
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    padding: '2px 8px',
+                    borderRadius: '6px',
+                    backgroundColor: 'var(--surface-2)',
+                    color: 'var(--text-muted)',
+                    border: '1px solid var(--border)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
+                >
+                  <Tag size={9} color="#FF6B2C" />
+                  {concept}
+                </span>
+              ))}
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
-              Mitochondria generate the majority of cellular ATP via oxidative phosphorylation across the inner membrane.
-              Electrons from NADH and FADH2 move along the electron transport chain, creating a proton gradient that drives ATP synthase.
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <h4 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
+                Mitochondrial ATP Synthesis & Electron Transport
+              </h4>
+            </div>
+
+            <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.65, margin: 0 }}>
+              Mitochondria produce the primary cellular energy currency (ATP) via oxidative phosphorylation.
+              High-energy electrons from NADH and FADH₂ pass through complexes I–IV, pumping protons into the intermembrane space to generate an electrochemical proton motive force that drives ATP Synthase.
             </p>
+
+            {/* High-Yield Callout */}
             <div
               style={{
                 display: 'flex',
                 gap: '8px',
-                marginTop: '4px',
-                padding: '8px 12px',
+                padding: '9px 12px',
                 borderRadius: '8px',
-                backgroundColor: 'rgba(255, 107, 44, 0.08)',
-                border: '1px solid rgba(255, 107, 44, 0.2)',
+                backgroundColor: 'rgba(255, 107, 44, 0.07)',
+                border: '1px solid rgba(255, 107, 44, 0.22)',
               }}
             >
-              <Zap size={14} color="#FF6B2C" style={{ flexShrink: 0, marginTop: '1px' }} />
-              <p style={{ fontSize: '11px', color: 'var(--text)', margin: 0 }}>
-                <strong>Exam Tip:</strong> High yield topic for MCAT & Semester finals (frequently tested on proton motive force).
+              <Zap size={14} color="#FF6B2C" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <p style={{ fontSize: '11px', color: 'var(--text)', margin: 0, lineHeight: 1.5 }}>
+                <strong style={{ color: '#FF6B2C' }}>High-Yield Concept:</strong> Questions frequently target the stoichiometry of ATP per NADH (~2.5 ATP) vs FADH₂ (~1.5 ATP).
               </p>
             </div>
           </div>
         )}
 
+        {/* KEY POINTS TAB */}
         {activeTab === 'keypoints' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }} className="animate-fade-in-up">
             {[
-              'Glycolysis occurs in cytoplasm (net yield: 2 ATP, 2 NADH).',
-              'Krebs cycle takes place in the mitochondrial matrix.',
-              'Oxygen acts as the terminal electron acceptor in complex IV.',
-              'Proton motive force powers ATP Synthase F0-F1 rotor complex.',
-            ].map((point, i) => (
+              { text: 'Glycolysis in cytoplasm yields net 2 ATP and 2 NADH per glucose.', tag: 'Phase 1' },
+              { text: 'Pyruvate dehydrogenase converts pyruvate into Acetyl-CoA in the mitochondrial matrix.', tag: 'Link Reaction' },
+              { text: 'Oxygen acts as the terminal electron acceptor in Complex IV to yield H₂O.', tag: 'Critical' },
+              { text: 'Proton accumulation in the intermembrane space powers F₀-F₁ ATP Synthase rotor.', tag: 'Mechanism' },
+            ].map((item, i) => (
               <div
                 key={i}
                 style={{
                   display: 'flex',
                   alignItems: 'flex-start',
+                  justifyContent: 'space-between',
                   gap: '8px',
-                  padding: '8px 10px',
-                  borderRadius: '6px',
+                  padding: '7px 10px',
+                  borderRadius: '8px',
                   backgroundColor: 'var(--surface-2)',
+                  border: '1px solid var(--border)',
                   fontSize: '11px',
                   color: 'var(--text)',
                 }}
               >
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                  <span
+                    style={{
+                      width: '16px',
+                      height: '16px',
+                      borderRadius: '4px',
+                      backgroundColor: 'rgba(255, 107, 44, 0.15)',
+                      color: '#FF6B2C',
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      marginTop: '1px',
+                    }}
+                  >
+                    {i + 1}
+                  </span>
+                  <span style={{ lineHeight: 1.5 }}>{item.text}</span>
+                </div>
                 <span
                   style={{
-                    width: '16px',
-                    height: '16px',
+                    fontSize: '9px',
+                    fontWeight: 600,
+                    padding: '2px 6px',
                     borderRadius: '4px',
-                    backgroundColor: 'rgba(255, 107, 44, 0.2)',
-                    color: '#FF6B2C',
-                    fontSize: '10px',
-                    fontWeight: 700,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    backgroundColor: 'var(--surface)',
+                    color: 'var(--text-subtle)',
+                    border: '1px solid var(--border)',
+                    whiteSpace: 'nowrap',
                   }}
                 >
-                  {i + 1}
+                  {item.tag}
                 </span>
-                <span style={{ lineHeight: 1.5 }}>{point}</span>
               </div>
             ))}
           </div>
         )}
 
+        {/* QUIZ TAB */}
         {activeTab === 'quiz' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }} className="animate-fade-in-up">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <span style={{ fontSize: '10px', fontWeight: 700, color: '#FF6B2C', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Question 1 of 5
+              </span>
+              <span style={{ fontSize: '10px', color: 'var(--text-subtle)' }}>Active Recall Mode</span>
+            </div>
+
             <p style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text)', margin: 0 }}>
-              1. What is the final electron acceptor in the electron transport chain?
+              What serves as the final electron acceptor in the mitochondrial electron transport chain?
             </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
               {[
-                { id: 'A', text: 'NAD+' },
-                { id: 'B', text: 'Molecular Oxygen (O2)' },
-                { id: 'C', text: 'Cytochrome c' },
-                { id: 'D', text: 'Pyruvate' },
+                { id: 'A', text: 'Nicotinamide Adenine Dinucleotide (NAD⁺)' },
+                { id: 'B', text: 'Molecular Oxygen (O₂)' },
+                { id: 'C', text: 'Cytochrome c Oxidase' },
+                { id: 'D', text: 'Pyruvate Dehydrogenase' },
               ].map(({ id, text }) => {
                 const isCorrect = id === 'B';
                 const isSelected = selectedQuiz === id;
@@ -204,12 +353,13 @@ export default function ProductMockup() {
                       gap: '8px',
                       padding: '7px 10px',
                       borderRadius: '8px',
-                      border: `1px solid ${isCorrect && isSelected ? 'rgba(16, 185, 129, 0.5)' : 'var(--border)'}`,
-                      backgroundColor: isCorrect && isSelected ? 'rgba(16, 185, 129, 0.1)' : 'var(--surface-2)',
+                      border: `1px solid ${isSelected ? (isCorrect ? 'rgba(16, 185, 129, 0.6)' : 'rgba(239, 68, 68, 0.6)') : 'var(--border)'}`,
+                      backgroundColor: isSelected ? (isCorrect ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.08)') : 'var(--surface-2)',
                       color: 'var(--text)',
                       fontSize: '11px',
                       textAlign: 'left',
                       cursor: 'pointer',
+                      transition: 'all 0.15s ease',
                     }}
                   >
                     <span
@@ -217,8 +367,9 @@ export default function ProductMockup() {
                         width: '18px',
                         height: '18px',
                         borderRadius: '4px',
-                        backgroundColor: isCorrect && isSelected ? 'var(--success)' : 'var(--border)',
-                        color: isCorrect && isSelected ? '#fff' : 'var(--text-muted)',
+                        backgroundColor: isSelected ? (isCorrect ? 'var(--success)' : 'var(--danger)') : 'var(--surface)',
+                        border: `1px solid ${isSelected ? 'transparent' : 'var(--border)'}`,
+                        color: isSelected ? '#fff' : 'var(--text-muted)',
                         fontSize: '10px',
                         fontWeight: 700,
                         display: 'flex',
@@ -229,42 +380,50 @@ export default function ProductMockup() {
                       {id}
                     </span>
                     <span style={{ flex: 1 }}>{text}</span>
-                    {isCorrect && isSelected && <CheckCircle2 size={13} color="var(--success)" />}
+                    {isSelected && isCorrect && <CheckCircle2 size={13} color="var(--success)" />}
                   </button>
                 );
               })}
             </div>
+
             {selectedQuiz === 'B' && (
-              <div style={{ padding: '6px 10px', borderRadius: '6px', backgroundColor: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-                <span style={{ fontSize: '10px', color: 'var(--success)', fontWeight: 600 }}>
-                  ✓ Correct: Oxygen accepts electrons and hydrogen ions to form H2O.
-                </span>
+              <div
+                style={{
+                  padding: '7px 10px',
+                  borderRadius: '6px',
+                  backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                  border: '1px solid rgba(16, 185, 129, 0.22)',
+                  fontSize: '10px',
+                  color: 'var(--text)',
+                  lineHeight: 1.4,
+                }}
+              >
+                <span style={{ color: 'var(--success)', fontWeight: 700 }}>✓ Correct Explanation: </span>
+                Molecular oxygen accepts 4 electrons and 4 protons at Complex IV, reducing to two water molecules.
               </div>
             )}
           </div>
         )}
       </div>
 
-      {/* Floating Speed Metric Badge */}
+      {/* ── Status Bar / Processing Metric ── */}
       <div
         style={{
-          position: 'absolute',
-          bottom: '12px',
-          right: '14px',
-          padding: '4px 10px',
-          borderRadius: '9999px',
-          backgroundColor: 'var(--surface-3)',
-          border: '1px solid var(--border)',
           display: 'flex',
           alignItems: 'center',
-          gap: '5px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+          justifyContent: 'space-between',
+          padding: '8px 16px',
+          borderTop: '1px solid var(--border)',
+          backgroundColor: 'var(--surface-2)',
+          fontSize: '10px',
+          color: 'var(--text-subtle)',
         }}
       >
-        <Sparkles size={11} color="#FF6B2C" />
-        <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--text)' }}>
-          Processed in 1.8s
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+          <Sparkles size={11} color="#FF6B2C" />
+          <span>Processed in 1.4s · Secure In-Memory Buffer</span>
+        </div>
+        <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>Interactive Demo</span>
       </div>
     </div>
   );

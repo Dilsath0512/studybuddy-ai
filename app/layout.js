@@ -8,6 +8,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { AuthProvider } from '@/components/AuthContext';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import AuthModal from '@/components/AuthModal';
 import RouteProgressBar from '@/components/RouteProgressBar';
 
@@ -36,16 +37,7 @@ export default function RootLayout({ children }) {
               {children}
             </main>
             <AuthModal />
-            <footer style={{
-              borderTop: '1px solid var(--border)',
-              padding: '24px',
-              textAlign: 'center',
-              fontSize: '12px',
-              color: 'var(--text-subtle)',
-              backgroundColor: 'var(--surface)',
-            }}>
-              StudyBuddy AI · Powered by Google Gemini · Free & Private AI Notes Companion 🎓
-            </footer>
+            <Footer />
           </AuthProvider>
         </ThemeProvider>
       </body>

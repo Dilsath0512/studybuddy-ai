@@ -261,7 +261,7 @@ export default function LoadingSkeleton({ fileName = 'Your Study Material' }) {
 
       {/* Security note footer */}
       <p style={{ fontSize: '11px', color: 'var(--text-subtle)', marginTop: '20px', marginBottom: 0 }}>
-        Powered by Google Gemini 3.6 Flash · 100% Private in-memory processing
+        Powered by Google Gemini AI · Private in-memory processing
       </p>
     </div>
   );

@@ -63,6 +63,8 @@ body {
   font-family: var(--font-sans);
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   background-color: var(--bg);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;

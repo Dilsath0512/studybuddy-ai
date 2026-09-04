@@ -21,7 +21,10 @@ import {
   CheckCircle2,
   Users,
   Layers,
-  GraduationCap
+  GraduationCap,
+  ExternalLink,
+  LayoutDashboard,
+  Cpu
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -63,7 +66,7 @@ const BENEFITS = [
   },
   {
     icon: ShieldCheck,
-    tag: '100% Secure',
+    tag: 'Data Privacy',
     color: '#F59E0B',
     title: 'Private & Confidential',
     desc: 'Your study material is processed securely in memory and never permanently stored on external servers.',
@@ -78,7 +81,7 @@ const STEPS = [
   },
   {
     num: '02',
-    title: 'Gemini AI Analysis',
+    title: 'Google Gemini AI Analysis',
     desc: 'Google Gemini extracts essential concepts, creates summaries, and formulates revision quizzes.',
   },
   {
@@ -272,7 +275,7 @@ export default function HomePage() {
                 }}
               >
                 <CheckCircle2 size={14} color="#10B981" />
-                <span>100% Free · Powered by Gemini AI</span>
+                <span>Free for Students · Powered by Google Gemini AI</span>
               </div>
             </div>
           </div>
@@ -448,6 +451,143 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ── TECHNICAL IMPLEMENTATION & ARCHITECTURE (CREDIBILITY) ── */}
+        <section style={{ marginBottom: '96px' }}>
+          <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 40px' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#FF6B2C',
+                display: 'block',
+                marginBottom: '8px',
+              }}
+            >
+              Architecture & Stack
+            </span>
+            <h2
+              style={{
+                fontSize: 'clamp(22px, 3.5vw, 32px)',
+                fontWeight: 800,
+                color: 'var(--text)',
+                marginBottom: '10px',
+              }}
+            >
+              Technical Implementation
+            </h2>
+            <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+              StudyBuddy AI is built with modern web standards and privacy-first in-memory document parsing.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gap: '16px',
+              marginBottom: '20px',
+            }}
+          >
+            {/* Card 1: Frontend */}
+            <div
+              style={{
+                padding: '22px 20px',
+                borderRadius: '14px',
+                border: '1px solid var(--border)',
+                backgroundColor: 'var(--surface)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                transition: 'border-color 0.15s ease',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#FF6B2C' }}>
+                <LayoutDashboard size={18} />
+                <h4 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
+                  Frontend Architecture
+                </h4>
+              </div>
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
+                Next.js App Router and React 19 with custom design tokens, responsive layout helpers, and live UI transitions.
+              </p>
+            </div>
+
+            {/* Card 2: AI Core */}
+            <div
+              style={{
+                padding: '22px 20px',
+                borderRadius: '14px',
+                border: '1px solid var(--border)',
+                backgroundColor: 'var(--surface)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                transition: 'border-color 0.15s ease',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#6366F1' }}>
+                <BrainCircuit size={18} />
+                <h4 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
+                  AI Core Integration
+                </h4>
+              </div>
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
+                Google Gemini API via the official <code style={{ fontSize: '11px', padding: '1px 5px', borderRadius: '4px', backgroundColor: 'var(--surface-2)' }}>@google/generative-ai</code> SDK with JSON schema guarantees.
+              </p>
+            </div>
+
+            {/* Card 3: Backend & Auth */}
+            <div
+              style={{
+                padding: '22px 20px',
+                borderRadius: '14px',
+                border: '1px solid var(--border)',
+                backgroundColor: 'var(--surface)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                transition: 'border-color 0.15s ease',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#10B981' }}>
+                <Zap size={18} />
+                <h4 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
+                  Backend & API
+                </h4>
+              </div>
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
+                Next.js Serverless API routes handling multipart uploads and session authentication with Firebase Auth.
+              </p>
+            </div>
+
+            {/* Card 4: Document Parsing */}
+            <div
+              style={{
+                padding: '22px 20px',
+                borderRadius: '14px',
+                border: '1px solid var(--border)',
+                backgroundColor: 'var(--surface)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                transition: 'border-color 0.15s ease',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#3B82F6' }}>
+                <FileText size={18} />
+                <h4 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
+                  Document Extraction
+                </h4>
+              </div>
+              <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
+                In-memory stream extraction with <code style={{ fontSize: '11px', padding: '1px 5px', borderRadius: '4px', backgroundColor: 'var(--surface-2)' }}>pdf-parse</code> and <code style={{ fontSize: '11px', padding: '1px 5px', borderRadius: '4px', backgroundColor: 'var(--surface-2)' }}>mammoth</code> ensuring zero permanent disk writes.
+              </p>
+            </div>
           </div>
         </section>
 

@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from '@/components/ThemeProvider';
 import { useAuth } from '@/components/AuthContext';
-import { Sun, Moon, GraduationCap, LogOut, History, Sparkles, ChevronDown, LayoutDashboard } from 'lucide-react';
+import { Sun, Moon, GraduationCap, LogOut, History, Sparkles, ChevronDown, LayoutDashboard, Shield } from 'lucide-react';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -27,6 +27,10 @@ export default function Navbar() {
   const displayName = user?.name
     ? user.name.split(' ')[0]
     : user?.email?.split('@')[0] || 'Student';
+
+  const isAdmin =
+    user?.email?.toLowerCase() === 'mohmdlsth1129@gmail.com' ||
+    user?.email?.toLowerCase() === 'dilsath@gmail.com';
 
   return (
     <header
@@ -82,6 +86,29 @@ export default function Navbar() {
 
         {/* Center/Right Nav links */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {isAdmin && (
+            <Link
+              href="/admin"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 12px',
+                borderRadius: '8px',
+                fontSize: '12px',
+                fontWeight: 700,
+                textDecoration: 'none',
+                color: '#FF6B2C',
+                backgroundColor: 'rgba(255, 107, 44, 0.12)',
+                border: '1px solid rgba(255, 107, 44, 0.3)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <Shield size={13} color="#FF6B2C" />
+              Admin
+            </Link>
+          )}
+
           {user && (
             <Link
               href="/dashboard"
@@ -258,6 +285,25 @@ export default function Navbar() {
                   >
                     <History size={14} />
                     Notes History
+                  </Link>
+
+                  <Link
+                    href="/admin"
+                    onClick={() => setIsDropdownOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '8px 10px',
+                      fontSize: '12px',
+                      color: '#FF6B2C',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                      borderRadius: '6px',
+                    }}
+                  >
+                    <Shield size={14} color="#FF6B2C" />
+                    Admin Panel
                   </Link>
 
                   <button
