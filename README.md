@@ -2,7 +2,7 @@
 
 > An intelligent study assistant and note synthesis platform. Convert lecture slides, PDFs, and study notes into structured summaries, key concept breakdowns, and active recall quizzes in seconds.
 
-**Live Application**: [https://stdybuddy.netlify.app/](https://stdybuddy.netlify.app/)
+**Live Application**: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
 
 ---
 
@@ -35,7 +35,7 @@ StudyBuddy AI streamlines academic preparation by transforming unstructured stud
 - **Authentication**: Firebase Client SDK & full-stack user session management
 - **Document Parsing**: `pdf-parse` (v1.1.1) and `mammoth` (DOCX extraction)
 - **Iconography**: Lucide React
-- **Deployment & Hosting**: Netlify
+- **Deployment & Hosting**: Vercel (Edge Functions & Serverless API Routes)
 
 ---
 
