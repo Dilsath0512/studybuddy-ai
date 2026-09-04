@@ -335,6 +335,21 @@ body {
   box-sizing: border-box;
 }
 
+/* Product Mockup Card Fluid Responsiveness */
+.hero-mockup-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.product-mockup-card {
+  width: 100% !important;
+  max-width: 540px;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+}
+
 /* ─── Mobile Specific Helper Classes ─── */
 @media (max-width: 640px) {
   .hide-on-mobile {
@@ -353,6 +368,29 @@ body {
     gap: 24px !important;
     margin-bottom: 36px !important;
     width: 100% !important;
+    max-width: 100% !important;
+  }
+  .hero-split > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .product-mockup-card {
+    max-width: 100% !important;
+    border-radius: 14px !important;
+    box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.3) !important;
+  }
+  .mockup-content-area {
+    padding: 14px 12px !important;
+  }
+  .mockup-content-area h4 {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+  .mockup-content-area p {
+    font-size: 11px !important;
+    line-height: 1.55 !important;
   }
   .upload-card {
     padding: 16px 12px !important;

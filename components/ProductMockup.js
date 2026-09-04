@@ -25,18 +25,20 @@ export default function ProductMockup() {
 
   return (
     <div
+      className="product-mockup-card animate-fade-in-up"
       style={{
         width: '100%',
         maxWidth: '540px',
-        borderRadius: '20px',
+        boxSizing: 'border-box',
+        borderRadius: '18px',
         border: '1px solid var(--border)',
         backgroundColor: 'var(--surface)',
-        boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.4), 0 0 35px rgba(255, 107, 44, 0.12)',
+        boxShadow: '0 20px 50px -15px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 107, 44, 0.1)',
         overflow: 'hidden',
         position: 'relative',
+        margin: '0 auto',
         transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
       }}
-      className="animate-fade-in-up"
     >
       {/* ── Realistic SaaS Window Header ── */}
       <div
@@ -207,7 +209,7 @@ export default function ProductMockup() {
       </div>
 
       {/* ── Content View Area ── */}
-      <div style={{ padding: '18px 20px', minHeight: '235px' }}>
+      <div className="mockup-content-area" style={{ padding: '16px 18px', minHeight: '235px', boxSizing: 'border-box' }}>
         {/* SUMMARY TAB */}
         {activeTab === 'summary' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }} className="animate-fade-in-up">

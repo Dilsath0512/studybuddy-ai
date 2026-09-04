@@ -281,7 +281,7 @@ export default function HomePage() {
           </div>
 
           {/* Right Column: Live Interactive Product Mockup */}
-          <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
+          <div className="hero-mockup-wrapper" style={{ flex: 1, display: 'flex', justifyContent: 'center', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' }}>
             <ProductMockup />
           </div>
         </section>
