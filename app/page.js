@@ -99,13 +99,6 @@ export default function HomePage() {
     router.push('/dashboard');
   };
 
-  const scrollToDemo = () => {
-    const demoElement = document.getElementById('product-demo');
-    if (demoElement) {
-      demoElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="page-transition" style={{ position: 'relative', overflow: 'hidden' }}>
       {/* Top Ambient Glow */}
@@ -191,28 +184,6 @@ export default function HomePage() {
               >
                 Start Studying Free
                 <ArrowRight size={15} strokeWidth={2.2} />
-              </button>
-
-              <button
-                onClick={scrollToDemo}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '12px 20px',
-                  borderRadius: '10px',
-                  border: '1px solid var(--border)',
-                  backgroundColor: 'var(--surface)',
-                  color: 'var(--text)',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                  transition: 'border-color 0.15s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--border-hover)')}
-                onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
-              >
-                View Demo
               </button>
             </div>
 
