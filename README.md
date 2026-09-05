@@ -1,166 +1,109 @@
-# StudyBuddy AI
+# 🎓 StudyBuddy AI — Full-Stack AI Study & Active Recall Platform
 
-> An intelligent study assistant and note synthesis platform. Convert lecture slides, PDFs, and study notes into structured summaries, key concept breakdowns, and active recall quizzes in seconds.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://studybuddy-ai-eosin.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://aistudio.google.com/)
+[![Firebase](https://img.shields.io/badge/Firebase_Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-**Live Application**: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
+> An intelligent, full-stack AI-powered study platform that transforms raw study materials, lecture notes, textbooks, and research papers into structured summaries, high-yield key points, and interactive active-recall quizzes in seconds.
 
----
-
-## Overview
-
-StudyBuddy AI streamlines academic preparation by transforming unstructured study material into high-retention study aids. Built with Next.js App Router and powered by Google Gemini, the platform provides automated document parsing, synthesis, and interactive self-testing.
-
----
-
-## Key Capabilities
-
-| Capability | Description |
-|---|---|
-| **Multi-Format Processing** | Supports PDF, DOCX, and TXT document ingestion up to 10 MB with 500,000+ character context capacity. |
-| **Adaptive Document Synthesis** | Generates comprehensive, structured summaries dynamically scaled to document length and complexity. |
-| **Exhaustive Concept Extraction** | Isolates 5 to 25+ core definitions, formulas, theorems, and exam-critical takeaways covering all sections. |
-| **Comprehensive Active Recall** | Generates 5 to 20+ multiple-choice quiz questions with instant feedback and reasoned explanations. |
-| **Multilingual Support** | Automatically detects document language and generates summaries, key points, and quizzes in the same language. |
-| **Authentication System** | Supports Google authentication via Firebase and email/password access. |
-| **Client-Side Data Privacy** | In-memory processing ensures documents are not permanently stored on servers. |
-| **Offline Export** | Exports summaries and key takeaways into formatted text files for revision. |
-| **Adaptive Theme System** | Full support for dark and light interface modes. |
+🔗 **Live Deployment**: [studybuddy-ai-eosin.vercel.app](https://studybuddy-ai-eosin.vercel.app/)
 
 ---
 
-## Technical Architecture
+## 💡 Why I Built This
 
-- **Frontend Framework**: Next.js 16 (App Router)
-- **Styling Architecture**: Vanilla CSS and Tailwind CSS design tokens
-- **AI Core**: Google Gemini 2.0 Flash / 1.5 Flash / 1.5 Pro via `@google/generative-ai`
-- **Authentication**: Firebase Client SDK & full-stack user session management
-- **Document Parsing**: `pdf-parse` (v1.1.1) and `mammoth` (DOCX extraction)
-- **Iconography**: Lucide React
-- **Deployment & Hosting**: Vercel (Edge Functions & Serverless API Routes)
+Students and self-learners often spend hours skimming long lecture slides and dense PDF notes without an efficient way to test their knowledge. **StudyBuddy AI** was built to bridge this gap by offering:
+1. **Automated Synthesis**: Converting unstructured files into structured revision aids instantly.
+2. **Active Recall**: Generating targeted multiple-choice questions grounded strictly in the user's material to boost retention.
+3. **Adaptive Intelligence**: Scaling depth dynamically whether a user uploads a 1-page cheatsheet or an entire textbook chapter.
 
 ---
 
-## Project Structure
+## ✨ Key Features
 
-```
-studybuddy-ai/
-├── app/
-│   ├── api/
-│   │   ├── auth/              # Authentication and user registration endpoints
-│   │   ├── process/           # In-memory document extraction and Gemini AI processing
-│   │   └── stats/             # Real-time platform usage metrics
-│   ├── dashboard/             # Authenticated student workspace
-│   ├── history/               # Saved study sessions
-│   ├── study/                 # Interactive study and quiz viewer
-│   ├── globals.css            # Design tokens, theme variables, and keyframe animations
-│   ├── layout.js              # Root application layout with providers
-│   └── page.js                # Public landing showcase
-│
-├── components/
-│   ├── AuthContext.js         # Global authentication state management
-│   ├── AuthModal.js           # Authentication modal with password visibility toggle
-│   ├── FileUpload.js          # Drag-and-drop document upload interface
-│   ├── LoadingSkeleton.js     # AI reading and document analysis animation
-│   ├── Navbar.js              # Top navigation bar with theme and session controls
-│   ├── ProductMockup.js       # Interactive interactive landing page preview
-│   ├── QuizCard.js            # Active recall multiple-choice testing component
-│   ├── RouteProgressBar.js    # Global route transition indicator
-│   ├── SplashTransition.js    # Full-screen transition splash screen
-│   └── SummaryCard.js         # Structured document summary display
-│
-├── lib/
-│   ├── firebase.js            # Firebase SDK configuration
-│   ├── gemini.js              # Gemini API client with exponential backoff retries
-│   ├── parseFile.js           # Text extraction utilities for PDF, DOCX, and TXT
-│   └── usersDb.js             # Local user storage layer
-│
-├── public/                    # Static assets and mascot graphics
-└── next.config.mjs            # Next.js bundler and external package configuration
-```
+- 📄 **Multi-Format Ingestion**: Ingests PDF, DOCX, and TXT files up to **10 MB** with a capacity of **500,000+ characters** (~150+ pages).
+- 🧠 **Dynamic AI Synthesis**: Generates comprehensive summaries, isolating core theorems, mechanisms, equations, and conclusions.
+- 🎯 **Exhaustive Concept Extraction**: Automatically identifies and extracts **5 to 25+ critical key points** proportionally based on document density.
+- 📝 **Active Recall Quiz Engine**: Builds **5 to 20+ interactive multiple-choice questions** with immediate feedback, detailed answer rationale, and score tracking.
+- 🌐 **Multilingual Auto-Detection**: Supports study materials in English, Tamil, French, German, and other languages — producing outputs in the native language of the document.
+- 🔒 **Privacy-First Architecture**: Files are processed in-memory as streams and never permanently saved on backend disks.
+- 📥 **Offline Export**: Export study guides and notes as clean text files with a single click.
+- 🌓 **Adaptive Theme System**: Custom-engineered light & dark modes with persistent user preferences.
 
 ---
 
-## Local Development Setup
+## 🛠️ Tech Stack & Architecture
 
-### 1. Prerequisites
+| Layer | Technology | Key Details |
+|---|---|---|
+| **Frontend** | **Next.js 16 (App Router)** & **React 19** | Server & Client Components, Responsive Design, CSS Variables Design System |
+| **AI / LLM Engine** | **Google Gemini Models** (`2.0 Flash`, `1.5 Flash`, `1.5 Pro`) | Multi-tier model cascade, exponential backoff retries, strict JSON Schema enforcement |
+| **Document Processing** | `pdf-parse`, `mammoth` | Server-side in-memory text extraction from PDF & DOCX binaries |
+| **Authentication** | **Firebase Auth** | Google OAuth & Email/Password session handling |
+| **Styling & UI** | **Vanilla CSS + Tailwind Tokens** | Custom glassmorphism, micro-animations, Lucide React icons |
+| **Deployment** | **Vercel** | Serverless Next.js deployment with automated CI/CD from GitHub |
 
-- Node.js (v18.0.0 or higher)
-- npm or yarn package manager
-- Google Gemini API Key from [Google AI Studio](https://aistudio.google.com/)
+---
 
-### 2. Installation
+## ⚙️ Engineering & Implementation Highlights
 
-Clone the repository and install project dependencies:
+### 1. Resilient Multi-Tier AI Cascade & Exponential Backoff
+To avoid downtime during peak API traffic or rate limits, the backend implements a model cascade (`gemini-2.0-flash` → `gemini-1.5-flash` → `gemini-1.5-pro`) with automated retry logic and exponential backoff.
 
+### 2. High-Capacity Document Text Parsing
+Utilizes Node.js buffer streaming via `pdf-parse` and `mammoth` within Next.js API route handlers to extract text in-memory, eliminating the need for temporary disk storage and ensuring user privacy.
+
+### 3. Dynamic Prompt Engineering & Strict JSON Schema
+Engineered structured prompt templates with JSON schema outputs. The model dynamically balances depth, generating more key points and quiz questions for dense, multi-topic documents while maintaining concise outputs for short notes.
+
+---
+
+## 🚀 Quick Start (Local Setup)
+
+### 1. Clone the repository
 ```bash
 git clone https://github.com/Dilsath0512/studybuddy-ai.git
 cd studybuddy-ai
+```
+
+### 2. Install dependencies
+```bash
 npm install
 ```
 
-### 3. Environment Configuration
-
+### 3. Setup environment variables
 Create a `.env.local` file in the project root:
-
 ```env
-# Required: Google Gemini API Key
 GEMINI_API_KEY=your_gemini_api_key_here
 
-# Optional: Firebase Authentication Configuration
+# Firebase Configuration (Optional for Google Auth)
 NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=studybuddy-2bcab.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=studybuddy-2bcab
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=studybuddy-2bcab.firebasestorage.app
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=791808384306
-NEXT_PUBLIC_FIREBASE_APP_ID=your_firebase_app_id
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 ```
 
-### 4. Running the Development Server
-
+### 4. Run development server
 ```bash
 npm run dev
 ```
-
-Navigate to `http://localhost:3000` in your web browser.
-
----
-
-## Production Build
-
-To test and build the production bundle locally:
-
-```bash
-npm run build
-npm run start
-```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## Deployment Guide
+## 👨‍💻 Author
 
-### Netlify Deployment
-
-1. Connect the GitHub repository `Dilsath0512/studybuddy-ai` to Netlify.
-2. Under **Site configuration > Environment variables**, configure:
-   - `GEMINI_API_KEY`
-   - `NEXT_PUBLIC_FIREBASE_API_KEY`
-   - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
-   - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
-   - `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
-   - `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
-   - `NEXT_PUBLIC_FIREBASE_APP_ID`
-3. Trigger deploy.
+**Dilsath**  
+- GitHub: [@Dilsath0512](https://github.com/Dilsath0512)
+- Project: [StudyBuddy AI](https://github.com/Dilsath0512/studybuddy-ai)
+- Live: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
 
 ---
 
-## Privacy and Data Handling
+## 📄 License
 
-- Uploaded files are processed exclusively in-memory during request execution.
-- No raw files or uploaded documents are stored permanently on backend servers.
-- Session history and generated quizzes are persisted locally in the client browser storage.
-
----
-
-## License
-
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
