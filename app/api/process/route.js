@@ -52,27 +52,38 @@ export async function POST(request) {
       documentText = await extractTextFromBuffer(buffer, filename);
     } catch (parseError) {
       return NextResponse.json(
-        { error: parseError.message || 'Failed to extract text from the file.' },
+        { error: 'Unable to extract text from this document. Please ensure your file is not a scanned image and contains readable text.' },
         { status: 422 }
       );
     }
 
-    // Safety guard: don't send an almost-empty document to Gemini
-    if (documentText.trim().length < 50) {
+    // Safety guard: ensure document has sufficient text
+    if (!documentText || documentText.trim().length < 50) {
       return NextResponse.json(
-        { error: 'Not enough text found in the document. Make sure the file contains readable text.' },
+        { error: 'The uploaded file does not contain sufficient readable text. Please upload clear lecture notes, textbook excerpts, or study material (PDF, DOCX, or TXT).' },
         { status: 422 }
       );
     }
 
-    // --- Step 2: Call Gemini API ---
+    // --- Step 2: Call Gemini AI ---
     let aiResult;
     try {
       aiResult = await processWithGemini(documentText);
     } catch (aiError) {
+      console.error('Gemini error:', aiError);
       return NextResponse.json(
-        { error: aiError.message || 'AI processing failed. Please try again.' },
+        { error: 'AI study assistant is temporarily busy. Please wait a moment and try uploading your notes again.' },
         { status: 500 }
+      );
+    }
+
+    // Validate if the uploaded document contains academic/study material
+    if (aiResult.isValidStudyDocument === false) {
+      return NextResponse.json(
+        {
+          error: aiResult.rejectionReason || 'Please upload valid academic study notes, lecture slides, or textbook excerpts (PDF, DOCX, TXT). StudyBuddy AI analyzes educational content to generate structured summaries, key takeaways, and active recall quizzes.'
+        },
+        { status: 422 }
       );
     }
 
@@ -80,12 +91,14 @@ export async function POST(request) {
     return NextResponse.json({
       success: true,
       filename,
-      ...aiResult,
+      summary: aiResult.summary,
+      keyPoints: aiResult.keyPoints,
+      quiz: aiResult.quiz,
     });
   } catch (err) {
     console.error('Unexpected error in /api/process:', err);
     return NextResponse.json(
-      { error: 'An unexpected server error occurred. Please try again.' },
+      { error: 'An unexpected error occurred while processing your document. Please try again.' },
       { status: 500 }
     );
   }
