@@ -1,4 +1,4 @@
-# 🎓 StudyBuddy AI — Full-Stack AI Study & Active Recall Platform
+# StudyBuddy AI — Full-Stack AI Study & Active Recall Platform
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://studybuddy-ai-eosin.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -8,11 +8,11 @@
 
 > An intelligent, full-stack AI-powered study platform that transforms raw study materials, lecture notes, textbooks, and research papers into structured summaries, high-yield key points, and interactive active-recall quizzes in seconds.
 
-🔗 **Live Deployment**: [studybuddy-ai-eosin.vercel.app](https://studybuddy-ai-eosin.vercel.app/)
+**Live Application**: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
 
 ---
 
-## 💡 Why I Built This
+## Why I Built This
 
 Students and self-learners often spend hours skimming long lecture slides and dense PDF notes without an efficient way to test their knowledge. **StudyBuddy AI** was built to bridge this gap by offering:
 1. **Automated Synthesis**: Converting unstructured files into structured revision aids instantly.
@@ -21,20 +21,20 @@ Students and self-learners often spend hours skimming long lecture slides and de
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- 📄 **Multi-Format Ingestion**: Ingests PDF, DOCX, and TXT files up to **10 MB** with a capacity of **500,000+ characters** (~150+ pages).
-- 🧠 **Dynamic AI Synthesis**: Generates comprehensive summaries, isolating core theorems, mechanisms, equations, and conclusions.
-- 🎯 **Exhaustive Concept Extraction**: Automatically identifies and extracts **5 to 25+ critical key points** proportionally based on document density.
-- 📝 **Active Recall Quiz Engine**: Builds **5 to 20+ interactive multiple-choice questions** with immediate feedback, detailed answer rationale, and score tracking.
-- 🌐 **Multilingual Auto-Detection**: Supports study materials in English, Tamil, French, German, and other languages — producing outputs in the native language of the document.
-- 🔒 **Privacy-First Architecture**: Files are processed in-memory as streams and never permanently saved on backend disks.
-- 📥 **Offline Export**: Export study guides and notes as clean text files with a single click.
-- 🌓 **Adaptive Theme System**: Custom-engineered light & dark modes with persistent user preferences.
+- **Multi-Format Ingestion**: Ingests PDF, DOCX, and TXT files up to **10 MB** with a capacity of **500,000+ characters** (~150+ pages).
+- **Dynamic AI Synthesis**: Generates comprehensive summaries, isolating core theorems, mechanisms, equations, and conclusions.
+- **Exhaustive Concept Extraction**: Automatically identifies and extracts **5 to 25+ critical key points** proportionally based on document density.
+- **Active Recall Quiz Engine**: Builds **5 to 20+ interactive multiple-choice questions** with immediate feedback, detailed answer rationale, and score tracking.
+- **Multilingual Auto-Detection**: Supports study materials in English, Tamil, French, German, and other languages — producing outputs in the native language of the document.
+- **Privacy-First Architecture**: Files are processed in-memory as streams and never permanently saved on backend disks.
+- **Offline Export**: Export study guides and notes as clean text files with a single click.
+- **Adaptive Theme System**: Custom-engineered light and dark modes with persistent user preferences.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Tech Stack & Architecture
 
 | Layer | Technology | Key Details |
 |---|---|---|
@@ -42,12 +42,12 @@ Students and self-learners often spend hours skimming long lecture slides and de
 | **AI / LLM Engine** | **Google Gemini Models** (`2.0 Flash`, `1.5 Flash`, `1.5 Pro`) | Multi-tier model cascade, exponential backoff retries, strict JSON Schema enforcement |
 | **Document Processing** | `pdf-parse`, `mammoth` | Server-side in-memory text extraction from PDF & DOCX binaries |
 | **Authentication** | **Firebase Auth** | Google OAuth & Email/Password session handling |
-| **Styling & UI** | **Vanilla CSS + Tailwind Tokens** | Custom glassmorphism, micro-animations, Lucide React icons |
+| **Styling & UI** | **Vanilla CSS + Tailwind Tokens** | Custom design tokens, micro-animations, Lucide React icons |
 | **Deployment** | **Vercel** | Serverless Next.js deployment with automated CI/CD from GitHub |
 
 ---
 
-## ⚙️ Engineering & Implementation Highlights
+## Engineering & Implementation Highlights
 
 ### 1. Resilient Multi-Tier AI Cascade & Exponential Backoff
 To avoid downtime during peak API traffic or rate limits, the backend implements a model cascade (`gemini-2.0-flash` → `gemini-1.5-flash` → `gemini-1.5-pro`) with automated retry logic and exponential backoff.
@@ -60,7 +60,7 @@ Engineered structured prompt templates with JSON schema outputs. The model dynam
 
 ---
 
-## 🚀 Quick Start (Local Setup)
+## Quick Start (Local Setup)
 
 ### 1. Clone the repository
 ```bash
@@ -95,7 +95,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Dilsath**  
 - GitHub: [@Dilsath0512](https://github.com/Dilsath0512)
@@ -104,6 +104,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
