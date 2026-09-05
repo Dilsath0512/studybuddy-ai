@@ -98,30 +98,31 @@ export default function HistoryPage() {
       {history.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <div style={{
-            width: '48px', height: '48px', borderRadius: '10px',
+            width: '44px', height: '44px', borderRadius: '10px',
             border: '1px solid var(--border)', backgroundColor: 'var(--surface)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px',
           }}>
-            <Clock size={20} strokeWidth={1.5} color="var(--text-muted)" />
+            <Clock size={18} strokeWidth={1.75} color="var(--text-muted)" />
           </div>
-          <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text)', marginBottom: '8px' }}>No history yet</p>
-          <p style={{ fontSize: '13px', color: 'var(--text-muted)', maxWidth: '280px', margin: '0 auto 20px', lineHeight: 1.6 }}>
-            Processed documents will appear here so you can revisit them anytime.
+          <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>No study sessions yet</h2>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted)', maxWidth: '340px', margin: '0 auto 20px', lineHeight: 1.6 }}>
+            Upload your first set of notes and StudyBuddy will keep your generated study sessions here.
           </p>
           <button
             onClick={() => router.push('/dashboard')}
             style={{
-              padding: '10px 20px', borderRadius: '8px', cursor: 'pointer',
+              padding: '9px 18px', borderRadius: '8px', cursor: 'pointer',
               border: 'none', backgroundColor: 'var(--accent)', color: '#fff',
               fontSize: '13px', fontWeight: 600,
+              boxShadow: '0 2px 8px rgba(234, 88, 12, 0.25)',
             }}
           >
-            Upload a file
+            Start a Study Session
           </button>
         </div>
       ) : filtered.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '50px 0' }}>
-          <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '8px' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '8px' }}>
             No sessions match &quot;{search}&quot;
           </p>
           <button onClick={() => setSearch('')} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '13px', color: 'var(--accent)' }}>

@@ -4,24 +4,40 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { FileText, ListChecks, BrainCircuit, ArrowLeft, Plus } from 'lucide-react';
+import {
+  FileText,
+  ListChecks,
+  BrainCircuit,
+  MessageSquare,
+  Sparkles,
+  ChevronDown,
+  ChevronUp,
+  ArrowLeft,
+  Plus
+} from 'lucide-react';
 import SummaryCard    from '@/components/SummaryCard';
 import KeyPointsList  from '@/components/KeyPointsList';
+import FlashcardsTab  from '@/components/FlashcardsTab';
 import QuizCard       from '@/components/QuizCard';
+import AskAITab       from '@/components/AskAITab';
 import DownloadButton from '@/components/DownloadButton';
+import { Layers }     from 'lucide-react';
 
 const TABS = [
-  { id: 'summary',   label: 'Summary',    Icon: FileText     },
-  { id: 'keypoints', label: 'Key Points', Icon: ListChecks   },
-  { id: 'quiz',      label: 'Quiz',       Icon: BrainCircuit },
+  { id: 'summary',    label: 'Summary',      Icon: FileText     },
+  { id: 'keypoints',  label: 'Key Concepts', Icon: ListChecks   },
+  { id: 'flashcards', label: 'Flashcards',   Icon: Layers       },
+  { id: 'quiz',       label: 'Quiz',         Icon: BrainCircuit },
 ];
 
 export default function StudyPage() {
   const router = useRouter();
-  const [result, setResult]       = useState(null);
-  const [activeTab, setActiveTab] = useState('summary');
+  const [result, setResult]             = useState(null);
+  const [activeTab, setActiveTab]       = useState('summary');
+  const [isAITutorOpen, setIsAITutorOpen] = useState(false);
+  const aiTutorSectionRef = useRef(null);
 
   useEffect(() => {
     const stored = sessionStorage.getItem('studyResult');
@@ -29,6 +45,21 @@ export default function StudyPage() {
     try { setResult(JSON.parse(stored)); }
     catch { router.replace('/'); }
   }, [router]);
+
+  const handleOpenAITutor = () => {
+    setIsAITutorOpen(true);
+    setTimeout(() => {
+      if (aiTutorSectionRef.current) {
+        const topOffset = 24;
+        const elementTop = aiTutorSectionRef.current.getBoundingClientRect().top;
+        const targetScrollY = elementTop + window.pageYOffset - topOffset;
+        window.scrollTo({
+          top: targetScrollY,
+          behavior: 'smooth',
+        });
+      }
+    }, 60);
+  };
 
   if (!result) {
     return (
@@ -44,7 +75,6 @@ export default function StudyPage() {
     <div className="page-container page-transition">
 
       {/* ── Header ── */}
-      {/* .page-header wraps on mobile via flex-wrap */}
       <div className="page-header">
         <div>
           <button
@@ -68,8 +98,7 @@ export default function StudyPage() {
         <DownloadButton filename={result.filename} summary={result.summary} keyPoints={result.keyPoints} />
       </div>
 
-      {/* ── Tab bar — horizontally scrollable on mobile ── */}
-      {/* .tab-bar defined in globals.css with overflow-x: auto */}
+      {/* ── Tab bar — 3 Core Results Tabs ── */}
       <div className="tab-bar">
         {TABS.map(({ id, label, Icon }) => {
           const active = activeTab === id;
@@ -96,15 +125,199 @@ export default function StudyPage() {
       </div>
 
       {/* ── Tab content ── */}
-      {/* .result-card gives responsive padding */}
       <div className="result-card">
-        {activeTab === 'summary'   && <SummaryCard   summary={result.summary} filename={result.filename} />}
-        {activeTab === 'keypoints' && <KeyPointsList keyPoints={result.keyPoints} />}
-        {activeTab === 'quiz'      && <QuizCard      quiz={result.quiz} />}
+        {activeTab === 'summary'    && <SummaryCard   summary={result.summary} filename={result.filename} />}
+        {activeTab === 'keypoints'  && <KeyPointsList keyPoints={result.keyPoints} />}
+        {activeTab === 'flashcards' && <FlashcardsTab flashcards={result.flashcards} keyPoints={result.keyPoints} summary={result.summary} />}
+        {activeTab === 'quiz'       && <QuizCard      quiz={result.quiz} />}
+      </div>
+
+      {/* ── Dedicated Separate AI Tutor Section ── */}
+      <div
+        ref={aiTutorSectionRef}
+        style={{
+          marginTop: '28px',
+          borderRadius: '14px',
+          border: isAITutorOpen ? '1px solid var(--border)' : '1px solid rgba(255, 107, 44, 0.35)',
+          background: isAITutorOpen
+            ? 'var(--surface)'
+            : 'linear-gradient(135deg, rgba(255, 107, 44, 0.08) 0%, rgba(255, 107, 44, 0.02) 40%, var(--surface) 100%)',
+          padding: isAITutorOpen ? '20px 22px' : '22px 24px',
+          boxShadow: isAITutorOpen ? 'none' : '0 4px 20px -5px rgba(255, 107, 44, 0.18)',
+          transition: 'all 0.25s ease',
+        }}
+      >
+        {!isAITutorOpen ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {/* Top row: Heading & Primary Action */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                gap: '16px',
+                flexWrap: 'wrap',
+              }}
+            >
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '6px' }}>
+                  <div
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '8px',
+                      backgroundColor: 'rgba(255, 107, 44, 0.15)',
+                      border: '1px solid rgba(255, 107, 44, 0.3)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <MessageSquare size={16} color="var(--accent)" strokeWidth={2.3} />
+                  </div>
+                  <h2 style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text)', margin: 0 }}>
+                    Ask Questions About Your Notes
+                  </h2>
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      padding: '2px 7px',
+                      borderRadius: '4px',
+                      backgroundColor: 'rgba(255, 107, 44, 0.18)',
+                      color: 'var(--accent)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    AI Tutor
+                  </span>
+                </div>
+                <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0, paddingLeft: '41px' }}>
+                  Stuck on something? Ask StudyBuddy to explain topics, simplify difficult concepts, or find answers from this document.
+                </p>
+              </div>
+
+              <button
+                onClick={handleOpenAITutor}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '11px 22px',
+                  borderRadius: '9px',
+                  border: 'none',
+                  background: 'linear-gradient(135deg, #FF6B2C 0%, #FF3D00 100%)',
+                  color: '#FFFFFF',
+                  fontSize: '13px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                  boxShadow: '0 4px 16px rgba(255, 107, 44, 0.4)',
+                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-1px)';
+                  e.currentTarget.style.boxShadow = '0 6px 20px rgba(255, 107, 44, 0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 4px 16px rgba(255, 107, 44, 0.4)';
+                }}
+              >
+                <MessageSquare size={15} />
+                Ask a Question
+              </button>
+            </div>
+
+            {/* Middle row: 3 Subtle Visual Example Prompts */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingLeft: '41px' }}>
+              {[
+                'Explain this topic simply',
+                'What are the key points?',
+                'Help me understand this concept',
+              ].map((example) => (
+                <span
+                  key={example}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    backgroundColor: 'var(--surface-2)',
+                    border: '1px solid var(--border)',
+                    fontSize: '11px',
+                    fontWeight: 500,
+                    color: 'var(--text-subtle)',
+                  }}
+                >
+                  {example}
+                </span>
+              ))}
+            </div>
+
+            {/* Bottom trust / helper line */}
+            <p style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: 0, paddingLeft: '41px' }}>
+              Answers are based on your uploaded study material.
+            </p>
+          </div>
+        ) : (
+          <div>
+            {/* Header with Close / Collapse button */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingBottom: '14px',
+                marginBottom: '14px',
+                borderBottom: '1px solid var(--border)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Sparkles size={16} color="var(--accent)" />
+                <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text)' }}>
+                  StudyBuddy AI Tutor
+                </span>
+              </div>
+
+              <button
+                onClick={() => setIsAITutorOpen(false)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '5px 10px',
+                  borderRadius: '6px',
+                  border: '1px solid var(--border)',
+                  backgroundColor: 'var(--surface-2)',
+                  color: 'var(--text-muted)',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s ease',
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--surface)')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--surface-2)')}
+              >
+                <ChevronUp size={14} />
+                Close AI Tutor
+              </button>
+            </div>
+
+            {/* Existing Ask AI Chat Tab Interface */}
+            <AskAITab
+              sessionData={result}
+              onUpdateSession={(updated) => setResult(updated)}
+              autoFocus={true}
+            />
+          </div>
+        )}
       </div>
 
       {/* ── Footer ── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '16px', flexWrap: 'wrap', gap: '12px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '24px', flexWrap: 'wrap', gap: '12px' }}>
         <button
           onClick={() => router.push('/history')}
           style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontSize: '13px', color: 'var(--text-muted)' }}

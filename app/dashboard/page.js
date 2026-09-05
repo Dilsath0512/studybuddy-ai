@@ -59,9 +59,14 @@ export default function DashboardPage() {
         id: Date.now().toString(),
         date: new Date().toISOString(),
         filename: data.filename,
+        fileType: data.fileType,
+        documentText: data.documentText,
+        pages: data.pages,
         summary: data.summary,
         keyPoints: data.keyPoints,
+        flashcards: data.flashcards || [],
         quiz: data.quiz,
+        chatHistory: [],
       };
       stored.unshift(newEntry);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(stored.slice(0, 50)));
@@ -150,8 +155,14 @@ export default function DashboardPage() {
   const totalQuizzes = history.reduce((acc, curr) => acc + (curr.quiz?.length || 0), 0);
   const totalPoints = history.reduce((acc, curr) => acc + (curr.keyPoints?.length || 0), 0);
 
+  const greetingTitle = user?.name
+    ? `Welcome back, ${user.name.split(' ')[0]}`
+    : user
+    ? `Welcome back, Student`
+    : 'Your Study Workspace';
+
   return (
-    <div className="landing-container page-transition" style={{ maxWidth: '980px', padding: '36px 20px 80px' }}>
+    <div className="landing-container page-transition" style={{ maxWidth: '960px', padding: '36px 20px 80px' }}>
       {/* ── Welcome Header ── */}
       <div
         style={{
@@ -159,22 +170,22 @@ export default function DashboardPage() {
           alignItems: 'flex-start',
           justifyContent: 'space-between',
           gap: '20px',
-          marginBottom: '32px',
+          marginBottom: '28px',
           flexWrap: 'wrap',
         }}
         className="animate-fade-in-up"
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#FF6B2C', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               Study Workspace
             </span>
           </div>
-          <h1 style={{ fontSize: 'clamp(22px, 4vw, 30px)', fontWeight: 900, color: 'var(--text)', letterSpacing: '-0.02em', margin: 0 }}>
-            Welcome back, {user?.name ? user.name.split(' ')[0] : 'Scholar'} 👋
+          <h1 style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 800, color: 'var(--text)', letterSpacing: '-0.02em', margin: 0 }}>
+            {greetingTitle}
           </h1>
           <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '4px' }}>
-            Upload lecture notes or textbooks below to generate instant summaries and active recall quizzes.
+            Upload lecture notes, textbooks or study material to generate instant summaries and active recall quizzes.
           </p>
         </div>
 
@@ -184,22 +195,25 @@ export default function DashboardPage() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '8px 16px',
-            borderRadius: '9px',
+            padding: '7px 14px',
+            borderRadius: '8px',
             border: '1px solid var(--border)',
             backgroundColor: 'var(--surface)',
             color: 'var(--text)',
             fontSize: '13px',
-            fontWeight: 600,
+            fontWeight: 500,
             textDecoration: 'none',
+            transition: 'border-color 0.15s ease',
           }}
+          onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--border-hover)')}
+          onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
         >
-          <History size={15} color="#FF6B2C" />
-          View All History ({history.length})
+          <History size={14} color="var(--accent)" />
+          View History ({history.length})
         </Link>
       </div>
 
-      {/* ── Quick Stats Grid ── */}
+      {/* ── Compact Statistics Grid ── */}
       <div
         style={{
           display: 'grid',
@@ -210,38 +224,39 @@ export default function DashboardPage() {
         className="animate-fade-in-up"
       >
         {[
-          { icon: BookOpen, label: 'Processed Documents', value: history.length, color: '#FF6B2C' },
-          { icon: BrainCircuit, label: 'Practice Quiz Questions', value: totalQuizzes, color: '#6366F1' },
-          { icon: Sparkles, label: 'Key Concepts Extracted', value: totalPoints, color: '#10B981' },
+          { icon: BookOpen, label: 'Processed Documents', value: history.length, color: 'var(--accent)' },
+          { icon: BrainCircuit, label: 'Quiz Questions', value: totalQuizzes, color: '#6366F1' },
+          { icon: Sparkles, label: 'Key Concepts', value: totalPoints, color: '#10B981' },
         ].map(({ icon: Icon, label, value, color }) => (
           <div
             key={label}
             style={{
-              padding: '16px 20px',
-              borderRadius: '14px',
+              padding: '16px 18px',
+              borderRadius: '12px',
               border: '1px solid var(--border)',
               backgroundColor: 'var(--surface)',
               display: 'flex',
               alignItems: 'center',
-              gap: '14px',
+              gap: '12px',
             }}
           >
             <div
               style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
+                width: '36px',
+                height: '36px',
+                borderRadius: '8px',
                 backgroundColor: 'var(--surface-2)',
+                border: '1px solid var(--border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 flexShrink: 0,
               }}
             >
-              <Icon size={18} color={color} strokeWidth={2} />
+              <Icon size={16} color={color} strokeWidth={2} />
             </div>
             <div>
-              <p style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text)', margin: 0, lineHeight: 1.2 }}>
+              <p style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text)', margin: 0, lineHeight: 1.2 }}>
                 {value}
               </p>
               <p style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: 0 }}>

@@ -30,64 +30,91 @@ export default function QuizCard({ quiz }) {
 
   /* ── Score screen ── */
   if (showScore) {
+    const incorrectCount = total - score;
     const grade =
-      pct >= 80 ? { label: 'Excellent work', color: 'var(--success)' } :
-      pct >= 60 ? { label: 'Good effort', color: '#60A5FA' } :
-                  { label: 'Keep studying', color: '#F59E0B' };
+      pct >= 80 ? { label: 'Excellent understanding', color: 'var(--success)' } :
+      pct >= 60 ? { label: 'Good effort, review key areas', color: '#3B82F6' } :
+                  { label: 'Requires further review', color: 'var(--accent)' };
 
     return (
-      <div>
+      <div className="animate-fade-in-up">
         {/* Score block */}
         <div style={{
-          padding: '32px',
+          padding: '28px 20px',
           textAlign: 'center',
-          borderRadius: '10px',
+          borderRadius: '12px',
           border: '1px solid var(--border)',
           backgroundColor: 'var(--bg)',
           marginBottom: '24px',
         }}>
-          <p style={{ fontSize: '48px', fontWeight: 800, letterSpacing: '-0.04em', color: grade.color, marginBottom: '4px' }}>
-            {score}<span style={{ fontSize: '24px', color: 'var(--text-subtle)' }}>/{total}</span>
+          <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)' }}>
+            Active Recall Results
+          </span>
+          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text)', margin: '4px 0 12px' }}>
+            Quiz Complete
+          </h2>
+          <p style={{ fontSize: '42px', fontWeight: 900, letterSpacing: '-0.04em', color: grade.color, margin: '0 0 2px' }}>
+            {score}<span style={{ fontSize: '20px', color: 'var(--text-subtle)', fontWeight: 600 }}> / {total}</span>
           </p>
-          <p style={{ fontSize: '13px', fontWeight: 500, color: grade.color }}>{grade.label}</p>
+          <p style={{ fontSize: '13px', fontWeight: 600, color: grade.color, margin: 0 }}>{grade.label} ({pct}%)</p>
+
           <div style={{
-            width: '100%', height: '4px', borderRadius: '9999px',
-            backgroundColor: 'var(--border)', marginTop: '20px', overflow: 'hidden',
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '20px',
+            marginTop: '18px',
+            paddingTop: '16px',
+            borderTop: '1px solid var(--border)',
           }}>
-            <div style={{
-              height: '100%', width: `${pct}%`,
-              backgroundColor: grade.color,
-              borderRadius: '9999px',
-              transition: 'width 0.8s ease',
-            }} />
+            <div>
+              <p style={{ fontSize: '16px', fontWeight: 700, color: 'var(--success)', margin: 0 }}>{score}</p>
+              <p style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: 0 }}>Correct Answers</p>
+            </div>
+            <div>
+              <p style={{ fontSize: '16px', fontWeight: 700, color: incorrectCount > 0 ? 'var(--danger)' : 'var(--text-subtle)', margin: 0 }}>{incorrectCount}</p>
+              <p style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: 0 }}>To Review</p>
+            </div>
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--text-subtle)', marginTop: '10px' }}>{pct}% correct</p>
         </div>
 
-        {/* Review */}
-        <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-subtle)', marginBottom: '12px' }}>
-          Review
-        </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
+        {/* Review list */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+          <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-subtle)', margin: 0 }}>
+            Question Breakdown
+          </p>
+          <span style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>{total} questions</span>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '24px' }}>
           {quiz.map((q, i) => {
             const correct = answers[i] === q.correctAnswer;
             return (
               <div key={i} style={{
                 display: 'flex', alignItems: 'flex-start', gap: '10px',
                 padding: '12px 14px', borderRadius: '8px',
-                border: `1px solid ${correct ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'}`,
-                backgroundColor: correct ? 'rgba(16,185,129,0.05)' : 'rgba(239,68,68,0.05)',
+                border: `1px solid ${correct ? 'rgba(16,185,129,0.25)' : 'rgba(239,68,68,0.25)'}`,
+                backgroundColor: correct ? 'rgba(16,185,129,0.04)' : 'rgba(239,68,68,0.04)',
               }}>
                 {correct
-                  ? <CheckCircle2 size={15} strokeWidth={2} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                  : <XCircle size={15} strokeWidth={2} color="var(--danger)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  ? <CheckCircle2 size={16} strokeWidth={2} color="var(--success)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  : <XCircle size={16} strokeWidth={2} color="var(--danger)" style={{ flexShrink: 0, marginTop: '2px' }} />
                 }
-                <div>
-                  <p style={{ fontSize: '13px', color: 'var(--text)', marginBottom: correct ? 0 : '4px' }}>{q.question}</p>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: correct ? 0 : '4px' }}>{q.question}</p>
                   {!correct && (
-                    <p style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      Correct: <span style={{ color: 'var(--success)', fontWeight: 500 }}>{q.correctAnswer}</span>
-                    </p>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                      <p style={{ margin: '2px 0' }}>
+                        Your answer: <span style={{ color: 'var(--danger)' }}>{answers[i] || 'Not answered'}</span>
+                      </p>
+                      <p style={{ margin: '2px 0' }}>
+                        Correct: <span style={{ color: 'var(--success)', fontWeight: 600 }}>{q.correctAnswer}</span>
+                      </p>
+                      {q.explanation && (
+                        <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--text-subtle)', lineHeight: 1.5 }}>
+                          {q.explanation}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>
@@ -95,19 +122,33 @@ export default function QuizCard({ quiz }) {
           })}
         </div>
 
-        <button
-          onClick={handleReset}
-          style={{
-            display: 'flex', alignItems: 'center', gap: '7px',
-            padding: '10px 18px', borderRadius: '8px', cursor: 'pointer',
-            border: '1px solid var(--border)', backgroundColor: 'var(--surface)',
-            color: 'var(--text-muted)', fontSize: '13px', fontWeight: 500,
-            transition: 'border-color 0.15s',
-          }}
-        >
-          <RotateCcw size={14} strokeWidth={2} />
-          Retry quiz
-        </button>
+        {/* Actions */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            onClick={handleReset}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '7px',
+              padding: '10px 18px', borderRadius: '8px', cursor: 'pointer',
+              border: 'none', backgroundColor: 'var(--accent)',
+              color: '#FFFFFF', fontSize: '13px', fontWeight: 600,
+              boxShadow: '0 2px 8px rgba(234, 88, 12, 0.25)',
+            }}
+          >
+            <RotateCcw size={14} strokeWidth={2} />
+            Study Again
+          </button>
+          <button
+            onClick={() => window.location.href = '/dashboard'}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '7px',
+              padding: '10px 18px', borderRadius: '8px', cursor: 'pointer',
+              border: '1px solid var(--border)', backgroundColor: 'var(--surface)',
+              color: 'var(--text)', fontSize: '13px', fontWeight: 500,
+            }}
+          >
+            Return to Workspace
+          </button>
+        </div>
       </div>
     );
   }

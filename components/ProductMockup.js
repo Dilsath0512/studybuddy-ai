@@ -9,14 +9,16 @@
 import { useState } from 'react';
 import {
   FileText,
+  BrainCircuit,
   CheckCircle2,
   Sparkles,
-  BrainCircuit,
   ListChecks,
   Zap,
   Tag,
   Check,
-  BarChart3
+  BarChart3,
+  MessageSquare,
+  Send,
 } from 'lucide-react';
 
 export default function ProductMockup() {
@@ -73,7 +75,7 @@ export default function ProductMockup() {
               maxWidth: '190px',
             }}
           >
-            <FileText size={11} color="#FF6B2C" />
+            <FileText size={11} color="var(--accent)" />
             <span
               style={{
                 fontSize: '11px',
@@ -86,11 +88,10 @@ export default function ProductMockup() {
             >
               Biology_Notes_Ch4.pdf
             </span>
-            <span style={{ fontSize: '10px', color: 'var(--text-subtle)', flexShrink: 0 }}>• 8p</span>
           </div>
         </div>
 
-        {/* AI Status Badge */}
+        {/* Sample Demonstration Badge */}
         <div
           style={{
             display: 'inline-flex',
@@ -98,22 +99,13 @@ export default function ProductMockup() {
             gap: '4px',
             padding: '2px 8px',
             borderRadius: '9999px',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.28)',
+            backgroundColor: 'var(--surface)',
+            border: '1px solid var(--border)',
             flexShrink: 0,
           }}
         >
-          <span
-            style={{
-              width: '5px',
-              height: '5px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--success)',
-              boxShadow: '0 0 6px rgba(16, 185, 129, 0.8)',
-            }}
-          />
-          <span style={{ fontSize: '10px', color: 'var(--success)', fontWeight: 600 }}>
-            Google Gemini AI
+          <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 600 }}>
+            Sample Study Analysis
           </span>
         </div>
       </div>
@@ -136,14 +128,11 @@ export default function ProductMockup() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             <Check size={12} color="var(--success)" strokeWidth={2.5} />
-            Analysis Complete
+            Cellular Respiration & ATP Synthesis
           </span>
-          <span style={{ color: 'var(--border)' }}>|</span>
-          <span>1,420 words</span>
         </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#FF6B2C', fontWeight: 600 }}>
-          <BarChart3 size={12} />
-          High Retention
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--text-subtle)', fontWeight: 500 }}>
+          Interactive Demo Preview
         </div>
       </div>
 
@@ -415,9 +404,99 @@ export default function ProductMockup() {
             )}
           </div>
         )}
+
+        {/* ASK AI TAB PREVIEW */}
+        {activeTab === 'ask' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }} className="animate-fade-in-up">
+            {/* Student question */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <div
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: '12px 12px 2px 12px',
+                  backgroundColor: 'var(--accent)',
+                  color: '#FFFFFF',
+                  fontSize: '11px',
+                  fontWeight: 500,
+                  maxWidth: '85%',
+                }}
+              >
+                Why is Complex IV called Cytochrome c Oxidase according to the text?
+              </div>
+            </div>
+
+            {/* AI response */}
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+              <div
+                style={{
+                  width: '24px',
+                  height: '24px',
+                  borderRadius: '6px',
+                  backgroundColor: 'var(--surface-2)',
+                  border: '1px solid var(--border)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  marginTop: '2px',
+                }}
+              >
+                <Sparkles size={12} color="var(--accent)" />
+              </div>
+
+              <div
+                style={{
+                  flex: 1,
+                  padding: '10px 12px',
+                  borderRadius: '12px 12px 12px 2px',
+                  backgroundColor: 'var(--surface-2)',
+                  border: '1px solid var(--border)',
+                  fontSize: '11px',
+                  color: 'var(--text)',
+                  lineHeight: 1.5,
+                }}
+              >
+                <p style={{ margin: '0 0 6px' }}>
+                  According to <strong>Chapter 4 (Section 3.2)</strong>, Complex IV oxidizes reduced Cytochrome c molecules by transferring their electrons to molecular oxygen (O₂), yielding H₂O while pumping 2 protons across the inner membrane.
+                </p>
+
+                {/* Source chips */}
+                <div
+                  style={{
+                    paddingTop: '6px',
+                    borderTop: '1px solid var(--border)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                  }}
+                >
+                  <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase' }}>
+                    Source:
+                  </span>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '3px',
+                      padding: '1px 6px',
+                      borderRadius: '4px',
+                      backgroundColor: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      fontSize: '10px',
+                      fontWeight: 600,
+                      color: 'var(--accent)',
+                    }}
+                  >
+                    <FileText size={9} /> Page 4
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* ── Status Bar / Processing Metric ── */}
+      {/* ── Status Bar / Sample Notice ── */}
       <div
         style={{
           display: 'flex',
@@ -426,17 +505,16 @@ export default function ProductMockup() {
           padding: '8px 14px',
           borderTop: '1px solid var(--border)',
           backgroundColor: 'var(--surface-2)',
-          fontSize: '10px',
+          fontSize: '11px',
           color: 'var(--text-subtle)',
           flexWrap: 'wrap',
           gap: '6px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-          <Sparkles size={11} color="#FF6B2C" />
-          <span>Processed in 1.4s · Secure In-Memory</span>
+          <span>Generated with Google Gemini AI</span>
         </div>
-        <span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>Interactive Demo</span>
+        <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>Interactive Sample</span>
       </div>
     </div>
   );

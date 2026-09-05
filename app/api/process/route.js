@@ -46,16 +46,20 @@ export async function POST(request) {
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    // --- Step 1: Extract text from the file ---
-    let documentText;
+    // --- Step 1: Extract text and metadata from the file ---
+    let parseResult;
     try {
-      documentText = await extractTextFromBuffer(buffer, filename);
+      parseResult = await extractTextFromBuffer(buffer, filename);
     } catch (parseError) {
       return NextResponse.json(
         { error: 'Unable to extract text from this document. Please ensure your file is not a scanned image and contains readable text.' },
         { status: 422 }
       );
     }
+
+    const documentText = typeof parseResult === 'string' ? parseResult : parseResult.text;
+    const pages = parseResult?.pages || [];
+    const detectedFileType = parseResult?.fileType || ext;
 
     // Safety guard: ensure document has sufficient text
     if (!documentText || documentText.trim().length < 50) {
@@ -91,8 +95,12 @@ export async function POST(request) {
     return NextResponse.json({
       success: true,
       filename,
+      fileType: detectedFileType,
+      documentText,
+      pages,
       summary: aiResult.summary,
       keyPoints: aiResult.keyPoints,
+      flashcards: aiResult.flashcards || [],
       quiz: aiResult.quiz,
     });
   } catch (err) {

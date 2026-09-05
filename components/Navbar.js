@@ -87,6 +87,54 @@ export default function Navbar() {
 
         {/* Center/Right Nav links */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Link
+            href="/"
+            style={{
+              padding: '6px 12px',
+              borderRadius: '8px',
+              fontSize: '13px',
+              fontWeight: 500,
+              textDecoration: 'none',
+              color: pathname === '/' ? 'var(--accent)' : 'var(--text-muted)',
+              backgroundColor: pathname === '/' ? 'var(--accent-dim)' : 'transparent',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/dashboard"
+            style={{
+              padding: '6px 12px',
+              borderRadius: '8px',
+              fontSize: '13px',
+              fontWeight: 500,
+              textDecoration: 'none',
+              color: pathname === '/dashboard' ? 'var(--accent)' : 'var(--text-muted)',
+              backgroundColor: pathname === '/dashboard' ? 'var(--accent-dim)' : 'transparent',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            Workspace
+          </Link>
+
+          <Link
+            href="/history"
+            style={{
+              padding: '6px 12px',
+              borderRadius: '8px',
+              fontSize: '13px',
+              fontWeight: 500,
+              textDecoration: 'none',
+              color: pathname === '/history' ? 'var(--accent)' : 'var(--text-muted)',
+              backgroundColor: pathname === '/history' ? 'var(--accent-dim)' : 'transparent',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            History
+          </Link>
+
           {isAdmin && (
             <Link
               href="/admin"
@@ -94,68 +142,29 @@ export default function Navbar() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '5px',
-                padding: '5px 12px',
+                padding: '5px 10px',
                 borderRadius: '8px',
                 fontSize: '12px',
-                fontWeight: 700,
+                fontWeight: 600,
                 textDecoration: 'none',
-                color: '#FF6B2C',
-                backgroundColor: 'rgba(255, 107, 44, 0.12)',
-                border: '1px solid rgba(255, 107, 44, 0.3)',
+                color: 'var(--accent)',
+                backgroundColor: 'var(--accent-dim)',
+                border: '1px solid var(--accent-border)',
                 transition: 'all 0.15s ease',
               }}
             >
-              <Shield size={13} color="#FF6B2C" />
+              <Shield size={13} />
               Admin
             </Link>
           )}
-
-          {user && (
-            <Link
-              href="/dashboard"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 14px',
-                borderRadius: '8px',
-                fontSize: '13px',
-                fontWeight: 600,
-                textDecoration: 'none',
-                color: pathname === '/dashboard' ? '#FF6B2C' : 'var(--text-muted)',
-                backgroundColor: pathname === '/dashboard' ? 'rgba(255, 107, 44, 0.1)' : 'transparent',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              <LayoutDashboard size={14} />
-              Dashboard
-            </Link>
-          )}
-
-          <Link
-            href="/history"
-            className="hide-on-mobile"
-            style={{
-              padding: '6px 14px',
-              borderRadius: '8px',
-              fontSize: '13px',
-              fontWeight: 500,
-              textDecoration: 'none',
-              color: pathname === '/history' ? '#FF6B2C' : 'var(--text-muted)',
-              backgroundColor: pathname === '/history' ? 'rgba(255, 107, 44, 0.1)' : 'transparent',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            History
-          </Link>
 
           {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
             style={{
-              width: '34px',
-              height: '34px',
+              width: '32px',
+              height: '32px',
               borderRadius: '8px',
               border: '1px solid var(--border)',
               backgroundColor: 'var(--surface)',
@@ -164,39 +173,39 @@ export default function Navbar() {
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
+              marginLeft: '4px',
               transition: 'border-color 0.15s, color 0.15s',
             }}
           >
-            {theme === 'dark' ? <Sun size={15} strokeWidth={1.75} /> : <Moon size={15} strokeWidth={1.75} />}
+            {theme === 'dark' ? <Sun size={14} strokeWidth={1.75} /> : <Moon size={14} strokeWidth={1.75} />}
           </button>
 
           {/* User Account Button or Login Trigger */}
           {user ? (
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: 'relative', marginLeft: '4px' }}>
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  padding: '4px 12px 4px 6px',
+                  padding: '4px 10px 4px 6px',
                   borderRadius: '20px',
                   border: '1px solid var(--border)',
                   backgroundColor: 'var(--surface)',
                   cursor: 'pointer',
                   color: 'var(--text)',
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.08)',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
                 }}
               >
-                {/* Guaranteed Crisp Student Initial Avatar */}
                 {user.avatar && !imageError ? (
                   <img
                     src={user.avatar}
                     alt={displayName}
                     onError={() => setImageError(true)}
                     style={{
-                      width: '26px',
-                      height: '26px',
+                      width: '24px',
+                      height: '24px',
                       borderRadius: '50%',
                       objectFit: 'cover',
                     }}
@@ -204,27 +213,26 @@ export default function Navbar() {
                 ) : (
                   <div
                     style={{
-                      width: '26px',
-                      height: '26px',
+                      width: '24px',
+                      height: '24px',
                       borderRadius: '50%',
-                      background: 'linear-gradient(135deg, #FF6B2C 0%, #FF3D00 100%)',
+                      backgroundColor: 'var(--accent)',
                       color: '#FFFFFF',
-                      fontSize: '12px',
-                      fontWeight: 800,
+                      fontSize: '11px',
+                      fontWeight: 700,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 2px 8px rgba(255, 107, 44, 0.3)',
                       flexShrink: 0,
                     }}
                   >
                     {initialLetter}
                   </div>
                 )}
-                <span style={{ fontSize: '13px', fontWeight: 600, maxWidth: '100px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '13px', fontWeight: 600, maxWidth: '110px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {displayName}
                 </span>
-                <ChevronDown size={13} color="var(--text-subtle)" />
+                <ChevronDown size={12} color="var(--text-subtle)" />
               </button>
 
               {/* User Dropdown */}
@@ -232,19 +240,19 @@ export default function Navbar() {
                 <div
                   style={{
                     position: 'absolute',
-                    top: '115%',
+                    top: '120%',
                     right: 0,
-                    width: '210px',
-                    borderRadius: '14px',
+                    width: '200px',
+                    borderRadius: '12px',
                     border: '1px solid var(--border)',
                     backgroundColor: 'var(--surface)',
-                    boxShadow: '0 12px 30px rgba(0,0,0,0.35)',
-                    padding: '8px',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                    padding: '6px',
                     zIndex: 60,
                   }}
                 >
-                  <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)', marginBottom: '6px' }}>
-                    <p style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
+                  <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--border)', marginBottom: '4px' }}>
+                    <p style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text)', margin: 0 }}>
                       {user.name || 'Student'}
                     </p>
                     <p style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -259,15 +267,15 @@ export default function Navbar() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      padding: '8px 10px',
+                      padding: '7px 10px',
                       fontSize: '12px',
-                      color: 'var(--text-muted)',
+                      color: 'var(--text)',
                       textDecoration: 'none',
                       borderRadius: '6px',
                     }}
                   >
-                    <LayoutDashboard size={14} color="#FF6B2C" />
-                    My Workspace
+                    <LayoutDashboard size={13} color="var(--accent)" />
+                    Workspace
                   </Link>
 
                   <Link
@@ -277,35 +285,37 @@ export default function Navbar() {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      padding: '8px 10px',
+                      padding: '7px 10px',
                       fontSize: '12px',
-                      color: 'var(--text-muted)',
+                      color: 'var(--text)',
                       textDecoration: 'none',
                       borderRadius: '6px',
                     }}
                   >
-                    <History size={14} />
-                    Notes History
+                    <History size={13} />
+                    History
                   </Link>
 
-                  <Link
-                    href="/admin"
-                    onClick={() => setIsDropdownOpen(false)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '8px 10px',
-                      fontSize: '12px',
-                      color: '#FF6B2C',
-                      fontWeight: 600,
-                      textDecoration: 'none',
-                      borderRadius: '6px',
-                    }}
-                  >
-                    <Shield size={14} color="#FF6B2C" />
-                    Admin Panel
-                  </Link>
+                  {isAdmin && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setIsDropdownOpen(false)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '7px 10px',
+                        fontSize: '12px',
+                        color: 'var(--accent)',
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                        borderRadius: '6px',
+                      }}
+                    >
+                      <Shield size={13} color="var(--accent)" />
+                      Admin Panel
+                    </Link>
+                  )}
 
                   <button
                     onClick={() => {
@@ -317,7 +327,7 @@ export default function Navbar() {
                       alignItems: 'center',
                       gap: '8px',
                       width: '100%',
-                      padding: '8px 10px',
+                      padding: '7px 10px',
                       fontSize: '12px',
                       color: 'var(--danger)',
                       background: 'none',
@@ -325,28 +335,30 @@ export default function Navbar() {
                       cursor: 'pointer',
                       borderRadius: '6px',
                       textAlign: 'left',
+                      marginTop: '2px',
+                      borderTop: '1px solid var(--border)',
                     }}
                   >
-                    <LogOut size={14} />
+                    <LogOut size={13} />
                     Sign out
                   </button>
                 </div>
               )}
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '4px' }}>
               <button
                 onClick={openAuth}
                 style={{
-                  padding: '7px 14px',
+                  padding: '6px 13px',
                   borderRadius: '8px',
                   border: '1px solid var(--border)',
                   backgroundColor: 'var(--surface)',
                   color: 'var(--text)',
                   fontSize: '13px',
-                  fontWeight: 600,
+                  fontWeight: 500,
                   cursor: 'pointer',
-                  transition: 'all 0.15s ease',
+                  transition: 'border-color 0.15s ease',
                 }}
                 onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--border-hover)')}
                 onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
@@ -357,31 +369,28 @@ export default function Navbar() {
                 onClick={openAuth}
                 className="btn-get-started"
                 style={{
-                  padding: '7px 16px',
+                  padding: '6px 14px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: 'linear-gradient(135deg, #FF6B2C 0%, #FF3D00 100%)',
+                  backgroundColor: 'var(--accent)',
                   color: '#FFFFFF',
                   fontSize: '13px',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  boxShadow: '0 4px 12px rgba(255, 107, 44, 0.3)',
+                  boxShadow: '0 2px 8px rgba(234, 88, 12, 0.25)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '5px',
-                  transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+                  transition: 'background-color 0.15s ease',
                   whiteSpace: 'nowrap',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(255, 107, 44, 0.45)';
+                  e.currentTarget.style.backgroundColor = 'var(--accent-hover)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(255, 107, 44, 0.3)';
+                  e.currentTarget.style.backgroundColor = 'var(--accent)';
                 }}
               >
-                <Sparkles size={13} />
                 Get Started
               </button>
             </div>

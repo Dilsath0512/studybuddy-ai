@@ -4,11 +4,14 @@
 
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { FileText, Clock, Trash2, ArrowRight, BrainCircuit, ListChecks } from 'lucide-react';
+import { FileText, Clock, Trash2, ArrowRight, BrainCircuit, ListChecks, Layers } from 'lucide-react';
 
 export default function HistoryItem({ item, onDelete }) {
   const router = useRouter();
+
+  const [showConfirm, setShowConfirm] = useState(false);
 
   const formattedDate = new Date(item.date).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -19,32 +22,42 @@ export default function HistoryItem({ item, onDelete }) {
   });
 
   const handleOpenSession = (e) => {
-    // Avoid triggering if clicking delete button
-    if (e.target.closest('button[data-action="delete"]')) return;
+    // Avoid triggering if clicking delete button or in confirmation
+    if (e.target.closest('button[data-action="delete"]') || showConfirm) return;
     sessionStorage.setItem('studyResult', JSON.stringify(item));
     router.push('/study');
+  };
+
+  const handleConfirmDelete = (e) => {
+    e.stopPropagation();
+    onDelete(item.id);
+    setShowConfirm(false);
+  };
+
+  const handleCancelDelete = (e) => {
+    e.stopPropagation();
+    setShowConfirm(false);
   };
 
   return (
     <div
       onClick={handleOpenSession}
       style={{
-        padding: '16px 20px',
+        padding: '16px 18px',
         borderRadius: '12px',
         border: '1px solid var(--border)',
         backgroundColor: 'var(--surface)',
         cursor: 'pointer',
         transition: 'border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease',
+        position: 'relative',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = '#FF6B2C';
+        e.currentTarget.style.borderColor = 'var(--border-hover)';
         e.currentTarget.style.transform = 'translateY(-1px)';
-        e.currentTarget.style.boxShadow = '0 4px 14px rgba(0,0,0,0.06)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.borderColor = 'var(--border)';
         e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = 'none';
       }}
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
@@ -52,9 +65,9 @@ export default function HistoryItem({ item, onDelete }) {
         <div
           style={{
             flexShrink: 0,
-            width: '38px',
-            height: '38px',
-            borderRadius: '9px',
+            width: '36px',
+            height: '36px',
+            borderRadius: '8px',
             border: '1px solid var(--border)',
             backgroundColor: 'var(--surface-2)',
             display: 'flex',
@@ -62,7 +75,7 @@ export default function HistoryItem({ item, onDelete }) {
             justifyContent: 'center',
           }}
         >
-          <FileText size={17} strokeWidth={1.8} color="#FF6B2C" />
+          <FileText size={16} strokeWidth={1.8} color="var(--accent)" />
         </div>
 
         {/* Content */}
@@ -83,35 +96,79 @@ export default function HistoryItem({ item, onDelete }) {
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <button
-                data-action="delete"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDelete(item.id);
-                }}
-                aria-label="Delete session"
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  padding: '4px',
-                  color: 'var(--text-subtle)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  borderRadius: '4px',
-                  transition: 'color 0.15s, background-color 0.15s',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = 'var(--danger)';
-                  e.currentTarget.style.backgroundColor = 'rgba(239,68,68,0.1)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = 'var(--text-subtle)';
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                }}
-              >
-                <Trash2 size={14} strokeWidth={1.75} />
-              </button>
+              {showConfirm ? (
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '2px 6px',
+                    borderRadius: '6px',
+                    backgroundColor: 'var(--surface-2)',
+                    border: '1px solid var(--border)',
+                  }}
+                >
+                  <span style={{ fontSize: '11px', color: 'var(--danger)', fontWeight: 600 }}>Delete?</span>
+                  <button
+                    onClick={handleConfirmDelete}
+                    style={{
+                      padding: '2px 6px',
+                      borderRadius: '4px',
+                      border: 'none',
+                      backgroundColor: 'var(--danger)',
+                      color: '#fff',
+                      fontSize: '10px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Yes
+                  </button>
+                  <button
+                    onClick={handleCancelDelete}
+                    style={{
+                      padding: '2px 6px',
+                      borderRadius: '4px',
+                      border: '1px solid var(--border)',
+                      backgroundColor: 'var(--surface)',
+                      color: 'var(--text-muted)',
+                      fontSize: '10px',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    No
+                  </button>
+                </div>
+              ) : (
+                <button
+                  data-action="delete"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowConfirm(true);
+                  }}
+                  aria-label="Delete session"
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    color: 'var(--text-subtle)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    borderRadius: '4px',
+                    transition: 'color 0.15s, background-color 0.15s',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.color = 'var(--danger)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.color = 'var(--text-subtle)';
+                  }}
+                >
+                  <Trash2 size={13} strokeWidth={1.75} />
+                </button>
+              )}
             </div>
           </div>
 
@@ -175,6 +232,25 @@ export default function HistoryItem({ item, onDelete }) {
                 >
                   <BrainCircuit size={11} color="#6366F1" />
                   {item.quiz.length} Quiz Questions
+                </span>
+              )}
+              {item.flashcards?.length > 0 && (
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    padding: '2px 8px',
+                    borderRadius: '5px',
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    backgroundColor: 'var(--surface-2)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  <Layers size={11} color="#10B981" />
+                  {item.flashcards.length} Flashcards
                 </span>
               )}
             </div>

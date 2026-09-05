@@ -1,20 +1,20 @@
 /**
  * app/privacy/page.js — Privacy Policy
- * Authentic, transparent privacy policy for StudyBuddy AI.
+ * Factual, transparent privacy policy for StudyBuddy AI.
  */
 
 import Link from 'next/link';
-import { Shield, ArrowLeft, Lock, Database, EyeOff, Server } from 'lucide-react';
+import { Shield, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
   title: 'Privacy Policy — StudyBuddy AI',
-  description: 'Learn how StudyBuddy AI processes notes in-memory and protects your academic data.',
+  description: 'Understand how StudyBuddy AI handles document processing and private study history.',
 };
 
 export default function PrivacyPage() {
   return (
     <div className="page-transition">
-      <div className="page-container" style={{ maxWidth: '800px', margin: '0 auto', padding: '48px 20px 80px' }}>
+      <div className="page-container" style={{ maxWidth: '760px', margin: '0 auto', padding: '48px 20px 80px' }}>
         {/* Navigation Breadcrumb */}
         <Link
           href="/"
@@ -40,31 +40,31 @@ export default function PrivacyPage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              padding: '4px 12px',
+              padding: '4px 10px',
               borderRadius: '9999px',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.25)',
+              backgroundColor: 'var(--accent-dim)',
+              border: '1px solid var(--accent-border)',
               fontSize: '12px',
               fontWeight: 600,
-              color: 'var(--success)',
+              color: 'var(--accent)',
               marginBottom: '12px',
             }}
           >
             <Shield size={13} />
-            <span>Data Transparency</span>
+            <span>Privacy & Data Handling</span>
           </div>
           <h1
             style={{
-              fontSize: 'clamp(28px, 4vw, 38px)',
-              fontWeight: 900,
+              fontSize: 'clamp(26px, 4vw, 34px)',
+              fontWeight: 800,
               color: 'var(--text)',
               letterSpacing: '-0.025em',
-              marginBottom: '10px',
+              marginBottom: '8px',
             }}
           >
             Privacy Policy
           </h1>
-          <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: 0 }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-subtle)', margin: 0 }}>
             Last updated: September 2026
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function PrivacyPage() {
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '24px',
+            gap: '20px',
             fontSize: '14px',
             lineHeight: 1.7,
             color: 'var(--text-muted)',
@@ -82,74 +82,71 @@ export default function PrivacyPage() {
         >
           <section
             style={{
-              padding: '24px',
-              borderRadius: '14px',
+              padding: '22px',
+              borderRadius: '12px',
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
             }}
           >
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '12px' }}>
-              1. In-Memory Document Processing
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '10px' }}>
+              1. Temporary Document Processing
             </h2>
-            <p style={{ margin: '0 0 12px' }}>
-              When you upload a document (PDF, DOCX, TXT) to StudyBuddy AI, it is parsed strictly in-memory within the serverless processing environment.
+            <p style={{ margin: '0 0 10px' }}>
+              Original uploaded files (PDF, DOCX, TXT) are processed temporarily in memory to extract readable text.
             </p>
             <p style={{ margin: 0 }}>
-              Uploaded source files are <strong>never stored on persistent disk drives or long-term file servers</strong>. Once the summarization and quiz generation cycle completes, the memory buffer is cleared.
+              Original source files are not retained as permanent uploaded documents on our servers. Once text extraction and AI analysis are complete, temporary buffers are discarded.
             </p>
           </section>
 
           <section
             style={{
-              padding: '24px',
-              borderRadius: '14px',
+              padding: '22px',
+              borderRadius: '12px',
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
             }}
           >
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '12px' }}>
-              2. Google Gemini AI Integration
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '10px' }}>
+              2. AI Synthesis & Generation
             </h2>
-            <p style={{ margin: '0 0 12px' }}>
-              Extracted text excerpts are sent securely via TLS encryption to the Google Gemini API solely for the purpose of generating summaries, key takeaways, and revision questions.
-            </p>
             <p style={{ margin: 0 }}>
-              The data transmitted adheres to Google Cloud & Generative AI API enterprise terms. We do not use your proprietary notes or course materials to train foundation models.
+              Extracted plain-text notes are sent to the Google Gemini API to generate structured summaries, key takeaways, and practice quiz questions based on the uploaded material.
             </p>
           </section>
 
           <section
             style={{
-              padding: '24px',
-              borderRadius: '14px',
+              padding: '22px',
+              borderRadius: '12px',
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
             }}
           >
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '12px' }}>
-              3. User Accounts & Saved Summaries
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '10px' }}>
+              3. Saved Study History & Account Data
             </h2>
-            <p style={{ margin: '0 0 12px' }}>
-              If you sign in with Firebase Authentication, your basic account profile (Name, Email, UID) is used to authenticate your session.
+            <p style={{ margin: '0 0 10px' }}>
+              For signed-in users, generated study results such as summaries, key concepts, and quiz history may be stored in their private account so they can revisit previous study sessions.
             </p>
             <p style={{ margin: 0 }}>
-              Generated study history is retained in your private account workspace so you can revisit summaries. You can delete items from your history at any time.
+              Users can manage and delete individual study sessions or clear their entire study history directly from the History page at any time.
             </p>
           </section>
 
           <section
             style={{
-              padding: '24px',
-              borderRadius: '14px',
+              padding: '22px',
+              borderRadius: '12px',
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
             }}
           >
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '12px' }}>
-              4. Security Measures
+            <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginTop: 0, marginBottom: '10px' }}>
+              4. Security
             </h2>
             <p style={{ margin: 0 }}>
-              All interactions between your browser, our application, and backend services are encrypted using HTTPS/TLS. We implement industry best practices for API rate limiting, sanitization, and credential handling.
+              All network transmissions between your browser and StudyBuddy AI endpoints use secure HTTPS encryption. Authentication and session tokens are managed securely.
             </p>
           </section>
         </div>

@@ -7,7 +7,7 @@
 'use client';
 
 import { useState, useRef, useCallback } from 'react';
-import { UploadCloud, FileText, AlertCircle, CheckCircle } from 'lucide-react';
+import { UploadCloud, CheckCircle } from 'lucide-react';
 
 const ALLOWED_TYPES = ['.pdf', '.docx', '.txt'];
 const MAX_SIZE_MB = 10;
@@ -15,62 +15,66 @@ const MAX_SIZE_BYTES = MAX_SIZE_MB * 1024 * 1024;
 
 export default function FileUpload({ onUploadStart, onUploadComplete, onError, isLoading }) {
   const [isDragging, setIsDragging] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
   const [selectedFile, setSelectedFile] = useState(null);
   const inputRef = useRef(null);
 
   const validateFile = (file) => {
+    if (!file) {
+      return 'Please select a study file to upload.';
+    }
     const ext = '.' + file.name.split('.').pop().toLowerCase();
     if (!ALLOWED_TYPES.includes(ext)) {
-      return `Unsupported file type. Please upload a PDF, DOCX, or TXT file.`;
+      return 'Unsupported file format. Please upload a PDF, DOCX, or TXT study document.';
+    }
+    if (file.size === 0) {
+      return 'The selected file appears to be empty. Please choose a file with content.';
     }
     if (file.size > MAX_SIZE_BYTES) {
-      return `File exceeds the ${MAX_SIZE_MB} MB limit.`;
+      return `This file is larger than the ${MAX_SIZE_MB} MB upload limit.`;
     }
     return null;
   };
 
   const uploadFile = useCallback(async (file) => {
+    if (isLoading) return;
     const err = validateFile(file);
     if (err) { onError(err); return; }
 
     setSelectedFile(file);
-    setUploadProgress(0);
     onUploadStart(file.name);
 
     const formData = new FormData();
     formData.append('file', file);
 
     const xhr = new XMLHttpRequest();
-    xhr.upload.addEventListener('progress', (e) => {
-      if (e.lengthComputable) setUploadProgress(Math.round((e.loaded / e.total) * 100));
-    });
     xhr.onload = () => {
       try {
         const data = JSON.parse(xhr.responseText);
         if (xhr.status >= 200 && xhr.status < 300 && data.success) {
           onUploadComplete(data);
         } else {
-          onError(data.error || 'Upload failed. Please try again.');
+          onError(data.error || 'Upload failed. Please check your document and try again.');
         }
       } catch {
-        onError('Received an invalid response from the server.');
+        onError('Unable to process the document. Please try again.');
       }
     };
     xhr.onerror = () => onError('Network error. Check your connection and try again.');
     xhr.open('POST', '/api/process');
     xhr.send(formData);
-  }, [onUploadStart, onUploadComplete, onError]);
+  }, [onUploadStart, onUploadComplete, onError, isLoading]);
 
-  const handleDragOver  = (e) => { e.preventDefault(); setIsDragging(true); };
+  const handleDragOver  = (e) => { e.preventDefault(); if (!isLoading) setIsDragging(true); };
   const handleDragLeave = () => setIsDragging(false);
   const handleDrop      = (e) => {
     e.preventDefault();
     setIsDragging(false);
+    if (isLoading) return;
     const file = e.dataTransfer.files?.[0];
     if (file) uploadFile(file);
   };
   const handleChange = (e) => {
+    if (isLoading) return;
     const file = e.target.files?.[0];
     if (file) uploadFile(file);
     e.target.value = '';
@@ -80,12 +84,12 @@ export default function FileUpload({ onUploadStart, onUploadComplete, onError, i
   const zoneStyle = {
     border: `1.5px dashed ${isDragging ? 'var(--accent)' : 'var(--border-hover)'}`,
     borderRadius: '12px',
-    padding: '40px 32px',
+    padding: '44px 28px',
     textAlign: 'center',
     cursor: isLoading ? 'default' : 'pointer',
-    backgroundColor: isDragging ? 'var(--accent-dim)' : 'var(--surface)',
-    transition: 'border-color 0.2s, background-color 0.2s',
-    opacity: isLoading ? 0.7 : 1,
+    backgroundColor: isDragging ? 'var(--accent-dim)' : 'var(--surface-2)',
+    transition: 'border-color 0.15s, background-color 0.15s',
+    opacity: isLoading ? 0.6 : 1,
   };
 
   return (
@@ -109,90 +113,42 @@ export default function FileUpload({ onUploadStart, onUploadComplete, onError, i
         {/* Icon */}
         <div
           style={{
-            width: '56px',
-            height: '56px',
+            width: '52px',
+            height: '52px',
             borderRadius: '12px',
             border: '1px solid var(--border)',
-            backgroundColor: 'var(--surface-2)',
+            backgroundColor: 'var(--surface)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            margin: '0 auto 20px',
+            margin: '0 auto 16px',
           }}
         >
           <UploadCloud
-            size={28}
-            strokeWidth={1.5}
+            size={24}
+            strokeWidth={1.75}
             color={isDragging ? 'var(--accent)' : 'var(--text-muted)'}
-            style={{ transition: 'color 0.2s' }}
+            style={{ transition: 'color 0.15s' }}
           />
         </div>
 
         {/* Copy */}
-        <p style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text)', marginBottom: '6px' }}>
-          {isLoading
-            ? uploadProgress < 100 ? 'Uploading...' : 'Analysing with AI...'
-            : isDragging ? 'Drop to upload'
-            : 'Drop your notes here'}
+        <p style={{ fontSize: '15px', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>
+          Upload study material
         </p>
-        <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '20px' }}>
-          {isLoading ? '' : (
-            <>or{' '}
-              <span style={{ color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
-                browse files
-              </span>
-            </>
-          )}
+        <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px' }}>
+          Drop a PDF, DOCX or TXT file here or{' '}
+          <span style={{ color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            choose a file
+          </span>
         </p>
 
-        {/* File type badges */}
-        {!isLoading && (
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            {ALLOWED_TYPES.map((t) => (
-              <span
-                key={t}
-                style={{
-                  padding: '3px 10px',
-                  borderRadius: '4px',
-                  fontSize: '11px',
-                  fontWeight: 500,
-                  letterSpacing: '0.04em',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text-subtle)',
-                  backgroundColor: 'var(--bg)',
-                  fontFamily: 'monospace',
-                }}
-              >
-                {t.toUpperCase()}
-              </span>
-            ))}
-            <span style={{
-              padding: '3px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 500,
-              border: '1px solid var(--border)', color: 'var(--text-subtle)', backgroundColor: 'var(--bg)',
-            }}>
-              max {MAX_SIZE_MB} MB
-            </span>
-          </div>
-        )}
-
-        {/* Progress bar */}
-        {isLoading && (
-          <div style={{ marginTop: '24px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '8px' }}>
-              <span>{uploadProgress < 100 ? `Uploading ${selectedFile?.name}` : 'Running AI analysis...'}</span>
-              <span style={{ color: 'var(--accent)' }}>{uploadProgress < 100 ? `${uploadProgress}%` : '...'}</span>
-            </div>
-            <div style={{ height: '3px', backgroundColor: 'var(--border)', borderRadius: '9999px', overflow: 'hidden' }}>
-              <div style={{
-                height: '100%',
-                width: `${uploadProgress < 100 ? uploadProgress : 100}%`,
-                backgroundColor: 'var(--accent)',
-                borderRadius: '9999px',
-                transition: 'width 0.3s ease',
-              }} />
-            </div>
-          </div>
-        )}
+        {/* Format hint */}
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '6px', backgroundColor: 'var(--surface)', border: '1px solid var(--border)' }}>
+          <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--text-subtle)' }}>
+            PDF, DOCX, TXT • Maximum {MAX_SIZE_MB} MB
+          </span>
+        </div>
       </div>
 
       {/* Selected file confirmation */}

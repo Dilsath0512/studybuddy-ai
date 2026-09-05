@@ -14,41 +14,41 @@
   --surface-3:     #E2E8F0;
   --border:        #E2E8F0;
   --border-hover:  #CBD5E1;
-  --accent:        #FF6B2C;
-  --accent-hover:  #FF5100;
-  --accent-dim:    rgba(255, 107, 44, 0.08);
-  --accent-border: rgba(255, 107, 44, 0.25);
+  --accent:        #EA580C;
+  --accent-hover:  #C2410C;
+  --accent-dim:    rgba(234, 88, 12, 0.08);
+  --accent-border: rgba(234, 88, 12, 0.22);
   --text:          #0F172A;
   --text-muted:    #475569;
   --text-subtle:   #94A3B8;
-  --nav-bg:        rgba(248, 250, 252, 0.90);
+  --nav-bg:        rgba(248, 250, 252, 0.92);
   --success:       #10B981;
   --danger:        #EF4444;
-  --glow-1:        rgba(255, 107, 44, 0.15);
-  --glow-2:        rgba(255, 61, 0, 0.10);
+  --glow-1:        rgba(234, 88, 12, 0.06);
+  --glow-2:        rgba(234, 88, 12, 0.03);
   --font-sans:     'Inter', system-ui, -apple-system, sans-serif;
 }
 
 /* ─── Dark Mode (applied via .dark on <html>) ─── */
 html.dark {
-  --bg:            #07090E;
-  --surface:       #10131C;
-  --surface-2:     #171B26;
-  --surface-3:     #202636;
-  --border:        #1E2333;
-  --border-hover:  #2D354D;
-  --accent:        #FF6B2C;
-  --accent-hover:  #FF5100;
-  --accent-dim:    rgba(255, 107, 44, 0.12);
-  --accent-border: rgba(255, 107, 44, 0.35);
+  --bg:            #0B0F17;
+  --surface:       #131926;
+  --surface-2:     #1A2234;
+  --surface-3:     #232D42;
+  --border:        #232D42;
+  --border-hover:  #334155;
+  --accent:        #F97316;
+  --accent-hover:  #EA580C;
+  --accent-dim:    rgba(249, 115, 22, 0.12);
+  --accent-border: rgba(249, 115, 22, 0.30);
   --text:          #F8FAFC;
   --text-muted:    #94A3B8;
   --text-subtle:   #64748B;
-  --nav-bg:        rgba(7, 9, 14, 0.90);
+  --nav-bg:        rgba(11, 15, 23, 0.92);
   --success:       #10B981;
   --danger:        #EF4444;
-  --glow-1:        rgba(255, 107, 44, 0.25);
-  --glow-2:        rgba(255, 61, 0, 0.18);
+  --glow-1:        rgba(249, 115, 22, 0.10);
+  --glow-2:        rgba(249, 115, 22, 0.05);
 }
 
 /* ─── Base ─── */
@@ -63,8 +63,6 @@ body {
   font-family: var(--font-sans);
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   background-color: var(--bg);
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 32px 32px;
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -84,15 +82,15 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
 
-/* ─── Ambient Glow Effects ─── */
+/* ─── Ambient Subtle Glow ─── */
 .ambient-glow-top {
   position: absolute;
-  top: -150px;
+  top: -120px;
   left: 50%;
   transform: translateX(-50%);
-  width: 700px;
-  height: 450px;
-  background: radial-gradient(circle, var(--glow-1) 0%, var(--glow-2) 40%, transparent 70%);
+  width: 600px;
+  height: 350px;
+  background: radial-gradient(circle, var(--glow-1) 0%, var(--glow-2) 50%, transparent 75%);
   filter: blur(80px);
   pointer-events: none;
   z-index: 0;
@@ -103,10 +101,10 @@ body {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 900px;
-  height: 350px;
-  background: radial-gradient(ellipse at bottom, rgba(255, 107, 44, 0.18) 0%, transparent 70%);
-  filter: blur(90px);
+  width: 700px;
+  height: 250px;
+  background: radial-gradient(ellipse at bottom, var(--glow-1) 0%, transparent 70%);
+  filter: blur(80px);
   pointer-events: none;
   z-index: 0;
 }
