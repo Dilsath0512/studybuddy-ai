@@ -194,7 +194,7 @@ export default function StudyPage() {
                     AI Tutor
                   </span>
                 </div>
-                <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0, paddingLeft: '41px' }}>
+                <p className="tutor-padded-content" style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0, paddingLeft: '41px' }}>
                   Stuck on something? Ask StudyBuddy to explain topics, simplify difficult concepts, or find answers from this document.
                 </p>
               </div>
@@ -232,7 +232,7 @@ export default function StudyPage() {
             </div>
 
             {/* Middle row: 3 Subtle Visual Example Prompts */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingLeft: '41px' }}>
+            <div className="tutor-padded-content" style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingLeft: '41px' }}>
               {[
                 'Explain this topic simply',
                 'What are the key points?',
@@ -258,7 +258,7 @@ export default function StudyPage() {
             </div>
 
             {/* Bottom trust / helper line */}
-            <p style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: 0, paddingLeft: '41px' }}>
+            <p className="tutor-padded-content" style={{ fontSize: '11px', color: 'var(--text-subtle)', margin: 0, paddingLeft: '41px' }}>
               Answers are based on your uploaded study material.
             </p>
           </div>

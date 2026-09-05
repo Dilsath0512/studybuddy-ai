@@ -359,8 +359,9 @@ body {
     overflow-x: hidden !important;
   }
   .page-container {
-    padding: 18px 12px 48px !important;
+    padding: 16px 10px 48px !important;
     max-width: 100vw !important;
+    overflow-x: hidden !important;
   }
   .hero-split {
     gap: 24px !important;
@@ -406,6 +407,9 @@ body {
     grid-template-columns: 1fr !important;
     gap: 12px !important;
   }
+  .tutor-padded-content {
+    padding-left: 0 !important;
+  }
   button {
     touch-action: manipulation;
   }
@@ -422,6 +426,7 @@ body {
   }
   .tab-bar {
     margin-bottom: 16px !important;
+    gap: 2px !important;
   }
   .tab-bar button {
     padding: 8px 10px !important;

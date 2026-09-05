@@ -89,6 +89,7 @@ export default function Navbar() {
         <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Link
             href="/"
+            className="hide-on-mobile"
             style={{
               padding: '6px 12px',
               borderRadius: '8px',
@@ -105,6 +106,7 @@ export default function Navbar() {
 
           <Link
             href="/dashboard"
+            className="hide-on-mobile"
             style={{
               padding: '6px 12px',
               borderRadius: '8px',
@@ -121,6 +123,7 @@ export default function Navbar() {
 
           <Link
             href="/history"
+            className="hide-on-mobile"
             style={{
               padding: '6px 12px',
               borderRadius: '8px',
@@ -138,6 +141,7 @@ export default function Navbar() {
           {isAdmin && (
             <Link
               href="/admin"
+              className="hide-on-mobile"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -349,6 +353,7 @@ export default function Navbar() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '4px' }}>
               <button
                 onClick={openAuth}
+                className="hide-on-mobile"
                 style={{
                   padding: '6px 13px',
                   borderRadius: '8px',

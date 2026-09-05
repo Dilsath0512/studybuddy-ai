@@ -72,7 +72,7 @@ export default function ProductMockup() {
               backgroundColor: 'var(--surface)',
               border: '1px solid var(--border)',
               overflow: 'hidden',
-              maxWidth: '190px',
+              maxWidth: 'clamp(120px, 35vw, 190px)',
             }}
           >
             <FileText size={11} color="var(--accent)" />
