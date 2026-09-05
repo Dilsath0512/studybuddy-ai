@@ -16,13 +16,14 @@ StudyBuddy AI streamlines academic preparation by transforming unstructured stud
 
 | Capability | Description |
 |---|---|
-| **Multi-Format Processing** | Supports PDF, DOCX, and TXT document ingestion up to 10 MB. |
-| **Document Synthesis** | Generates concise, structured summaries highlighting critical principles. |
-| **High-Yield Concept Extraction** | Isolates core definitions, formulas, and testable concepts. |
-| **Active Recall Testing** | Generates interactive multiple-choice quizzes with instant reasoning. |
+| **Multi-Format Processing** | Supports PDF, DOCX, and TXT document ingestion up to 10 MB with 500,000+ character context capacity. |
+| **Adaptive Document Synthesis** | Generates comprehensive, structured summaries dynamically scaled to document length and complexity. |
+| **Exhaustive Concept Extraction** | Isolates 5 to 25+ core definitions, formulas, theorems, and exam-critical takeaways covering all sections. |
+| **Comprehensive Active Recall** | Generates 5 to 20+ multiple-choice quiz questions with instant feedback and reasoned explanations. |
+| **Multilingual Support** | Automatically detects document language and generates summaries, key points, and quizzes in the same language. |
 | **Authentication System** | Supports Google authentication via Firebase and email/password access. |
 | **Client-Side Data Privacy** | In-memory processing ensures documents are not permanently stored on servers. |
-| **Offline Export** | Exports summaries and questions into formatted text files for revision. |
+| **Offline Export** | Exports summaries and key takeaways into formatted text files for revision. |
 | **Adaptive Theme System** | Full support for dark and light interface modes. |
 
 ---
@@ -31,7 +32,7 @@ StudyBuddy AI streamlines academic preparation by transforming unstructured stud
 
 - **Frontend Framework**: Next.js 16 (App Router)
 - **Styling Architecture**: Vanilla CSS and Tailwind CSS design tokens
-- **AI Core**: Google Gemini 3.6 Flash / 1.5 Flash via `@google/generative-ai`
+- **AI Core**: Google Gemini 2.0 Flash / 1.5 Flash / 1.5 Pro via `@google/generative-ai`
 - **Authentication**: Firebase Client SDK & full-stack user session management
 - **Document Parsing**: `pdf-parse` (v1.1.1) and `mammoth` (DOCX extraction)
 - **Iconography**: Lucide React
