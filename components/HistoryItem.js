@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FileText, Clock, Trash2, ArrowRight, BrainCircuit, ListChecks, Layers } from 'lucide-react';
+import { setActiveSessionId } from '@/lib/userStorage';
 
 export default function HistoryItem({ item, onDelete }) {
   const router = useRouter();
@@ -24,8 +25,13 @@ export default function HistoryItem({ item, onDelete }) {
   const handleOpenSession = (e) => {
     // Avoid triggering if clicking delete button or in confirmation
     if (e.target.closest('button[data-action="delete"]') || showConfirm) return;
-    sessionStorage.setItem('studyResult', JSON.stringify(item));
-    router.push('/study');
+    try {
+      setActiveSessionId(null, item.id);
+      sessionStorage.setItem('studyResult', JSON.stringify(item));
+      router.push('/study');
+    } catch (_) {
+      router.push('/study');
+    }
   };
 
   const handleConfirmDelete = (e) => {

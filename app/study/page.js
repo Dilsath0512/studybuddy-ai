@@ -15,25 +15,31 @@ import {
   ChevronDown,
   ChevronUp,
   ArrowLeft,
-  Plus
+  Plus,
+  Target,
+  Layers
 } from 'lucide-react';
 import SummaryCard    from '@/components/SummaryCard';
 import KeyPointsList  from '@/components/KeyPointsList';
 import FlashcardsTab  from '@/components/FlashcardsTab';
 import QuizCard       from '@/components/QuizCard';
+import FocusAreasTab  from '@/components/FocusAreasTab';
 import AskAITab       from '@/components/AskAITab';
 import DownloadButton from '@/components/DownloadButton';
-import { Layers }     from 'lucide-react';
+import { useAuth } from '@/components/AuthContext';
+import { getUserHistory, saveUserHistory, setActiveSessionId } from '@/lib/userStorage';
 
 const TABS = [
   { id: 'summary',    label: 'Summary',      Icon: FileText     },
   { id: 'keypoints',  label: 'Key Concepts', Icon: ListChecks   },
   { id: 'flashcards', label: 'Flashcards',   Icon: Layers       },
   { id: 'quiz',       label: 'Quiz',         Icon: BrainCircuit },
+  { id: 'focus',      label: 'Focus Areas',  Icon: Target       },
 ];
 
 export default function StudyPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const [result, setResult]             = useState(null);
   const [activeTab, setActiveTab]       = useState('summary');
   const [isAITutorOpen, setIsAITutorOpen] = useState(false);
@@ -42,9 +48,173 @@ export default function StudyPage() {
   useEffect(() => {
     const stored = sessionStorage.getItem('studyResult');
     if (!stored) { router.replace('/'); return; }
-    try { setResult(JSON.parse(stored)); }
+    try {
+      const parsed = JSON.parse(stored);
+      setResult(parsed);
+      if (parsed && parsed.id) {
+        setActiveSessionId(user, parsed.id);
+      }
+      const targetTab = sessionStorage.getItem('studybuddy_target_tab');
+      if (targetTab && ['summary', 'keypoints', 'flashcards', 'quiz', 'focus'].includes(targetTab)) {
+        setActiveTab(targetTab);
+        sessionStorage.removeItem('studybuddy_target_tab');
+      }
+    }
     catch { router.replace('/'); }
-  }, [router]);
+  }, [router, user]);
+
+  const handleUpdateFlashcards = (updatedCards) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, flashcards: updatedCards };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+        const storedHistory = getUserHistory(user);
+        const targetIndex = storedHistory.findIndex(
+          (item) => item.id === updated.id || (updated.filename && item.filename === updated.filename)
+        );
+        if (targetIndex !== -1) {
+          storedHistory[targetIndex].flashcards = updatedCards;
+          saveUserHistory(user, storedHistory);
+        } else {
+          storedHistory.unshift(updated);
+          saveUserHistory(user, storedHistory.slice(0, 50));
+        }
+      } catch (_) {}
+      return updated;
+    });
+  };
+
+  const handleRecordQuizAttempt = (attempt) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const existingAttempts = Array.isArray(prev.quizAttempts) ? [...prev.quizAttempts] : [];
+      // Replace attempt for this question index or push new attempt
+      const existingIdx = existingAttempts.findIndex((a) => a.questionIndex === attempt.questionIndex);
+      if (existingIdx !== -1) {
+        existingAttempts[existingIdx] = attempt;
+      } else {
+        existingAttempts.push(attempt);
+      }
+
+      const updated = { ...prev, quizAttempts: existingAttempts };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+        const storedHistory = getUserHistory(user);
+        const targetIndex = storedHistory.findIndex(
+          (item) => item.id === updated.id || (updated.filename && item.filename === updated.filename)
+        );
+        if (targetIndex !== -1) {
+          storedHistory[targetIndex].quizAttempts = existingAttempts;
+          saveUserHistory(user, storedHistory);
+        } else {
+          storedHistory.unshift(updated);
+          saveUserHistory(user, storedHistory.slice(0, 50));
+        }
+      } catch (_) {}
+      return updated;
+    });
+  };
+
+  const handleUpdateQuizSubmode = (mode) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, lastQuizSubmode: mode };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+        const storedHistory = getUserHistory(user);
+        const targetIndex = storedHistory.findIndex(
+          (item) => item.id === updated.id || (updated.filename && item.filename === updated.filename)
+        );
+        if (targetIndex !== -1) {
+          storedHistory[targetIndex].lastQuizSubmode = mode;
+          saveUserHistory(user, storedHistory);
+        } else {
+          storedHistory.unshift(updated);
+          saveUserHistory(user, storedHistory.slice(0, 50));
+        }
+      } catch (_) {}
+      return updated;
+    });
+  };
+
+  const handleSaveCompletedExam = (completedExamData) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, latestCompletedExam: completedExamData };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+        const storedHistory = getUserHistory(user);
+        const targetIndex = storedHistory.findIndex(
+          (item) => item.id === updated.id || (updated.filename && item.filename === updated.filename)
+        );
+        if (targetIndex !== -1) {
+          storedHistory[targetIndex].latestCompletedExam = completedExamData;
+          saveUserHistory(user, storedHistory);
+        } else {
+          storedHistory.unshift(updated);
+          saveUserHistory(user, storedHistory.slice(0, 50));
+        }
+      } catch (_) {}
+      return updated;
+    });
+  };
+
+  const handleUpdatePracticeQuestionIndex = (idx) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, practiceQuestionIndex: idx };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+      } catch (_) {}
+      return updated;
+    });
+  };
+
+  const handleUpdatePracticeQuestionIds = (ids) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, practiceQuestionIds: ids };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+        const storedHistory = getUserHistory(user);
+        const targetIndex = storedHistory.findIndex(
+          (item) => item.id === updated.id || (updated.filename && item.filename === updated.filename)
+        );
+        if (targetIndex !== -1) {
+          storedHistory[targetIndex].practiceQuestionIds = ids;
+          saveUserHistory(user, storedHistory);
+        } else {
+          storedHistory.unshift(updated);
+          saveUserHistory(user, storedHistory.slice(0, 50));
+        }
+      } catch (_) {}
+      return updated;
+    });
+  };
+
+  const handleUpdateQuestionBank = (newBank, quizExpanded = true) => {
+    setResult((prev) => {
+      if (!prev) return prev;
+      const updated = { ...prev, quiz: newBank, quizExpanded };
+      try {
+        sessionStorage.setItem('studyResult', JSON.stringify(updated));
+        const storedHistory = getUserHistory(user);
+        const targetIndex = storedHistory.findIndex(
+          (item) => item.id === updated.id || (updated.filename && item.filename === updated.filename)
+        );
+        if (targetIndex !== -1) {
+          storedHistory[targetIndex].quiz = newBank;
+          storedHistory[targetIndex].quizExpanded = quizExpanded;
+          saveUserHistory(user, storedHistory);
+        } else {
+          storedHistory.unshift(updated);
+          saveUserHistory(user, storedHistory.slice(0, 50));
+        }
+      } catch (_) {}
+      return updated;
+    });
+  };
 
   const handleOpenAITutor = () => {
     setIsAITutorOpen(true);
@@ -128,8 +298,41 @@ export default function StudyPage() {
       <div className="result-card">
         {activeTab === 'summary'    && <SummaryCard   summary={result.summary} filename={result.filename} />}
         {activeTab === 'keypoints'  && <KeyPointsList keyPoints={result.keyPoints} />}
-        {activeTab === 'flashcards' && <FlashcardsTab flashcards={result.flashcards} keyPoints={result.keyPoints} summary={result.summary} />}
-        {activeTab === 'quiz'       && <QuizCard      quiz={result.quiz} />}
+        {activeTab === 'flashcards' && (
+          <FlashcardsTab
+            flashcards={result.flashcards}
+            keyPoints={result.keyPoints}
+            summary={result.summary}
+            onUpdateFlashcards={handleUpdateFlashcards}
+          />
+        )}
+        {activeTab === 'quiz'       && (
+          <QuizCard
+            quiz={result.quiz}
+            sessionData={result}
+            quizAttempts={result.quizAttempts}
+            summary={result.summary}
+            lastQuizSubmode={result.lastQuizSubmode}
+            latestCompletedExam={result.latestCompletedExam}
+            practiceQuestionIndex={result.practiceQuestionIndex}
+            practiceQuestionIds={result.practiceQuestionIds}
+            onUpdateQuizSubmode={handleUpdateQuizSubmode}
+            onSaveCompletedExam={handleSaveCompletedExam}
+            onUpdatePracticeQuestionIndex={handleUpdatePracticeQuestionIndex}
+            onUpdatePracticeQuestionIds={handleUpdatePracticeQuestionIds}
+            onUpdateQuestionBank={handleUpdateQuestionBank}
+            onRecordQuizAttempt={handleRecordQuizAttempt}
+            onNavigateTab={(tabId) => setActiveTab(tabId)}
+          />
+        )}
+        {activeTab === 'focus'      && (
+          <FocusAreasTab
+            sessionData={result}
+            onNavigateTab={(tabId) => setActiveTab(tabId)}
+            onUpdateFlashcards={handleUpdateFlashcards}
+            onRecordQuizAttempt={handleRecordQuizAttempt}
+          />
+        )}
       </div>
 
       {/* ── Dedicated Separate AI Tutor Section ── */}

@@ -109,6 +109,12 @@ export default function Footer() {
                 <Link href="/dashboard" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
                   Workspace
                 </Link>
+                <Link href="/progress" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
+                  Progress
+                </Link>
+                <Link href="/planner" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
+                  Planner
+                </Link>
                 <Link href="/history" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
                   History
                 </Link>

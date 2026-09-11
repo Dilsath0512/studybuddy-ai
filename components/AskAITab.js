@@ -17,6 +17,7 @@ import {
   HelpCircle,
   CheckCircle2
 } from 'lucide-react';
+import { getUserHistory, saveUserHistory } from '@/lib/userStorage';
 
 const SUGGESTIONS = [
   'Explain the main topic',
@@ -63,7 +64,6 @@ export default function AskAITab({ sessionData, onUpdateSession, autoFocus = fal
     }, 50);
     return () => clearTimeout(timer);
   }, [messages, isLoading]);
-
   // Sync messages back to parent session and storage
   const updateChatMessages = (newMessages) => {
     setMessages(newMessages);
@@ -72,14 +72,14 @@ export default function AskAITab({ sessionData, onUpdateSession, autoFocus = fal
       const updated = { ...sessionData, chatHistory: newMessages };
       sessionStorage.setItem('studyResult', JSON.stringify(updated));
 
-      // Also sync to localStorage history entry if matching
-      const storedHistory = JSON.parse(localStorage.getItem('studybuddy-history') || '[]');
+      // Also sync to user-scoped history entry if matching
+      const storedHistory = getUserHistory();
       const targetIndex = storedHistory.findIndex(
         (item) => item.id === sessionData.id || item.filename === sessionData.filename
       );
       if (targetIndex !== -1) {
         storedHistory[targetIndex].chatHistory = newMessages;
-        localStorage.setItem('studybuddy-history', JSON.stringify(storedHistory));
+        saveUserHistory(null, storedHistory);
       }
 
       if (typeof onUpdateSession === 'function') {

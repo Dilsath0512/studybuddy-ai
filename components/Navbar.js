@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from '@/components/ThemeProvider';
 import { useAuth } from '@/components/AuthContext';
-import { Sun, Moon, GraduationCap, LogOut, History, Sparkles, ChevronDown, LayoutDashboard, Shield } from 'lucide-react';
+import { Sun, Moon, GraduationCap, LogOut, History, Sparkles, ChevronDown, LayoutDashboard, Shield, TrendingUp, Calendar } from 'lucide-react';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -121,22 +121,60 @@ export default function Navbar() {
             Workspace
           </Link>
 
-          <Link
-            href="/history"
-            className="hide-on-mobile"
-            style={{
-              padding: '6px 12px',
-              borderRadius: '8px',
-              fontSize: '13px',
-              fontWeight: 500,
-              textDecoration: 'none',
-              color: pathname === '/history' ? 'var(--accent)' : 'var(--text-muted)',
-              backgroundColor: pathname === '/history' ? 'var(--accent-dim)' : 'transparent',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            History
-          </Link>
+          {user && (
+            <>
+              <Link
+                href="/progress"
+                className="hide-on-mobile"
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  textDecoration: 'none',
+                  color: pathname === '/progress' ? 'var(--accent)' : 'var(--text-muted)',
+                  backgroundColor: pathname === '/progress' ? 'var(--accent-dim)' : 'transparent',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                Progress
+              </Link>
+
+              <Link
+                href="/planner"
+                className="hide-on-mobile"
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  textDecoration: 'none',
+                  color: pathname === '/planner' ? 'var(--accent)' : 'var(--text-muted)',
+                  backgroundColor: pathname === '/planner' ? 'var(--accent-dim)' : 'transparent',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                Planner
+              </Link>
+
+              <Link
+                href="/history"
+                className="hide-on-mobile"
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  textDecoration: 'none',
+                  color: pathname === '/history' ? 'var(--accent)' : 'var(--text-muted)',
+                  backgroundColor: pathname === '/history' ? 'var(--accent-dim)' : 'transparent',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                History
+              </Link>
+            </>
+          )}
 
           {isAdmin && (
             <Link
@@ -280,6 +318,42 @@ export default function Navbar() {
                   >
                     <LayoutDashboard size={13} color="var(--accent)" />
                     Workspace
+                  </Link>
+
+                  <Link
+                    href="/progress"
+                    onClick={() => setIsDropdownOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '7px 10px',
+                      fontSize: '12px',
+                      color: 'var(--text)',
+                      textDecoration: 'none',
+                      borderRadius: '6px',
+                    }}
+                  >
+                    <TrendingUp size={13} color="var(--accent)" />
+                    Progress
+                  </Link>
+
+                  <Link
+                    href="/planner"
+                    onClick={() => setIsDropdownOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '7px 10px',
+                      fontSize: '12px',
+                      color: 'var(--text)',
+                      textDecoration: 'none',
+                      borderRadius: '6px',
+                    }}
+                  >
+                    <Calendar size={13} color="var(--accent)" />
+                    Planner
                   </Link>
 
                   <Link
