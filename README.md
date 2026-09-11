@@ -1,109 +1,81 @@
-# StudyBuddy AI — Full-Stack AI Study & Active Recall Platform
+# StudyBuddy AI — Intelligent Active Recall & Exam Preparation Platform
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://studybuddy-ai-eosin.vercel.app/)
+[![Live Application](https://img.shields.io/badge/Live_App-Visit_StudyBuddy_AI-FF6B2C?style=for-the-badge&logo=vercel&logoColor=white)](https://studybuddy-ai-eosin.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://aistudio.google.com/)
-[![Firebase](https://img.shields.io/badge/Firebase_Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Firebase Auth](https://img.shields.io/badge/Firebase_Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-> An intelligent, full-stack AI-powered study platform that transforms raw study materials, lecture notes, textbooks, and research papers into structured summaries, high-yield key points, and interactive active-recall quizzes in seconds.
-
-**Live Application**: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
+> **StudyBuddy AI** is an advanced, student-centric study and exam preparation platform. It transforms course documents, lecture notes, and textbooks into structured synthesis, active recall flashcards with SM-2 spaced repetition, dynamic question banks, timed mock exams, focus area mastery analytics, and deterministic daily exam study schedules.
 
 ---
 
-## Why I Built This
+## 🚀 Live Demo
 
-Students and self-learners often spend hours skimming long lecture slides and dense PDF notes without an efficient way to test their knowledge. **StudyBuddy AI** was built to bridge this gap by offering:
-1. **Automated Synthesis**: Converting unstructured files into structured revision aids instantly.
-2. **Active Recall**: Generating targeted multiple-choice questions grounded strictly in the user's material to boost retention.
-3. **Adaptive Intelligence**: Scaling depth dynamically whether a user uploads a 1-page cheatsheet or an entire textbook chapter.
+Experience the platform live:
 
----
-
-## Key Features
-
-- **Multi-Format Ingestion**: Ingests PDF, DOCX, and TXT files up to **10 MB** with a capacity of **500,000+ characters** (~150+ pages).
-- **Dynamic AI Synthesis**: Generates comprehensive summaries, isolating core theorems, mechanisms, equations, and conclusions.
-- **Exhaustive Concept Extraction**: Automatically identifies and extracts **5 to 25+ critical key points** proportionally based on document density.
-- **Active Recall Quiz Engine**: Builds **5 to 20+ interactive multiple-choice questions** with immediate feedback, detailed answer rationale, and score tracking.
-- **Multilingual Auto-Detection**: Supports study materials in English, Tamil, French, German, and other languages — producing outputs in the native language of the document.
-- **Privacy-First Architecture**: Files are processed in-memory as streams and never permanently saved on backend disks.
-- **Offline Export**: Export study guides and notes as clean text files with a single click.
-- **Adaptive Theme System**: Custom-engineered light and dark modes with persistent user preferences.
+👉 **[https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)**
 
 ---
 
-## Tech Stack & Architecture
+## 🎯 Core Features & Capabilities
 
-| Layer | Technology | Key Details |
-|---|---|---|
-| **Frontend** | **Next.js 16 (App Router)** & **React 19** | Server & Client Components, Responsive Design, CSS Variables Design System |
-| **AI / LLM Engine** | **Google Gemini Models** (`2.0 Flash`, `1.5 Flash`, `1.5 Pro`) | Multi-tier model cascade, exponential backoff retries, strict JSON Schema enforcement |
-| **Document Processing** | `pdf-parse`, `mammoth` | Server-side in-memory text extraction from PDF & DOCX binaries |
-| **Authentication** | **Firebase Auth** | Google OAuth & Email/Password session handling |
-| **Styling & UI** | **Vanilla CSS + Tailwind Tokens** | Custom design tokens, micro-animations, Lucide React icons |
-| **Deployment** | **Vercel** | Serverless Next.js deployment with automated CI/CD from GitHub |
+### 1. Document Ingestion & AI Synthesis (Workspace)
+- **Multi-Format Processing**: Seamlessly ingests PDF, DOCX, and TXT materials.
+- **Structured Knowledge Synthesis**: Extracts concise summaries, core definitions, mechanisms, and key takeaways.
+- **Key Concepts Extraction**: Auto-detects critical principles organized with clean, scannable hierarchies.
+- **Ask StudyBuddy AI**: Interactive conversational tutor grounded strictly in the user's uploaded materials.
+- **PDF Export**: Single-click export of structured study notes and revision sheets.
 
----
+### 2. Active Recall Flashcards & Spaced Repetition
+- **SM-2 Spaced Repetition**: Dynamic rating system (*Again*, *Hard*, *Good*, *Easy*) calculating deterministic review intervals.
+- **Due Flashcards Mode**: Automatically surfaces cards that need immediate review to combat the forgetting curve.
+- **Live State Synchronization**: Keeps review counts and upcoming due dates consistent across all sessions.
 
-## Engineering & Implementation Highlights
+### 3. Comprehensive Question Bank & Quiz Practice
+- **Reusable Question Inventory**: Maintains an expanding pool of targeted multiple-choice questions.
+- **Instant Explanations & Rationale**: In-depth explanations for correct and incorrect answers to reinforce understanding.
+- **Focus Topic Filtering**: Enables students to isolate and practice specific concepts.
 
-### 1. Resilient Multi-Tier AI Cascade & Exponential Backoff
-To avoid downtime during peak API traffic or rate limits, the backend implements a model cascade (`gemini-2.0-flash` → `gemini-1.5-flash` → `gemini-1.5-pro`) with automated retry logic and exponential backoff.
+### 4. Realistic Exam Mode
+- **Timed Simulations**: Practice with realistic countdown timers mirroring actual exam conditions.
+- **Exam Results Breakdown**: Detailed performance analytics, score percentages, and topic-by-topic mastery summaries.
+- **Answer Review & Retake**: Step-by-step post-exam review with instant targeted remediation.
 
-### 2. High-Capacity Document Text Parsing
-Utilizes Node.js buffer streaming via `pdf-parse` and `mammoth` within Next.js API route handlers to extract text in-memory, eliminating the need for temporary disk storage and ensuring user privacy.
+### 5. Focus Areas Mastery Tracking
+- **Intelligent Mastery Categorization**: Automatically groups topics into **Needs Review**, **Developing**, and **Strong** based on cumulative interaction accuracy.
+- **Targeted Practice Launcher**: One-click targeted quiz drills specifically designed to reinforce weak areas.
 
-### 3. Dynamic Prompt Engineering & Strict JSON Schema
-Engineered structured prompt templates with JSON schema outputs. The model dynamically balances depth, generating more key points and quiz questions for dense, multi-topic documents while maintaining concise outputs for short notes.
+### 6. Progress Analytics Dashboard
+- **Cumulative Learning Metrics**: Real-time tracking of total study sessions, overall quiz accuracy, flashcards reviewed, and exam performance.
+- **Weak Topics Spotlight**: Quick-action links to immediately review concepts categorized as *Needs Review*.
+- **Recent Activity Timeline**: Visual chronicle of recent quizzes, flashcard ratings, and completed exam attempts.
 
----
-
-## Quick Start (Local Setup)
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/Dilsath0512/studybuddy-ai.git
-cd studybuddy-ai
-```
-
-### 2. Install dependencies
-```bash
-npm install
-```
-
-### 3. Setup environment variables
-Create a `.env.local` file in the project root:
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# Firebase Configuration (Optional for Google Auth)
-NEXT_PUBLIC_FIREBASE_API_KEY=your_firebase_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-```
-
-### 4. Run development server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+### 7. Exam Study Planner
+- **Deterministic Study Scheduling**: Tailors daily preparation plans based on exam dates, daily available study hours, weak focus topics, due flashcards, and question bank inventory.
+- **Strict Daily Time Budgeting**: Allocates focused 10m, 15m, 20m, and 30m tasks without exceeding the student's daily time limit.
+- **Exam Countdown & Milestones**: Schedules mock exams 1–3 days prior to the test date, with light concept review on exam day.
+- **Multi-Plan & Rescheduling Support**: Independent tracking for multiple course exams with task rescheduling and automatic past-task status tracking.
 
 ---
 
-## Author
+## 🛠️ Technology Stack
 
-**Dilsath**  
-- GitHub: [@Dilsath0512](https://github.com/Dilsath0512)
-- Project: [StudyBuddy AI](https://github.com/Dilsath0512/studybuddy-ai)
-- Live: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
+| Layer | Technologies & Architecture |
+|---|---|
+| **Frontend Framework** | **Next.js 16 (App Router)**, **React 19** |
+| **Styling & Design System** | Custom Vanilla CSS, CSS Variables Design System, Responsive Breakpoints |
+| **Artificial Intelligence** | **Google Gemini Models** (Structured JSON Schema synthesis, Multi-tier model cascade) |
+| **Authentication & Security** | **Firebase Auth** (Google OAuth & Email/Password, UID-isolated user data) |
+| **Spaced Repetition** | Deterministic SM-2 (SuperMemo-2) interval algorithm |
+| **Document Processing** | In-memory text extraction for PDF and DOCX |
+| **Hosting & CI/CD** | **Vercel** Cloud Platform |
 
 ---
 
-## License
+## 👤 Author & Project
 
-This project is licensed under the [MIT License](LICENSE).
+Developed by **Dilsath**
+
+- **Live App**: [https://studybuddy-ai-eosin.vercel.app/](https://studybuddy-ai-eosin.vercel.app/)
+- **GitHub**: [@Dilsath0512](https://github.com/Dilsath0512)
