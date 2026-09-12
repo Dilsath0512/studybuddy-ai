@@ -103,6 +103,17 @@ export default function PlannerPage() {
     }
   }, [user, mounted]);
 
+  // Prevent background scrolling while modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [isModalOpen]);
+
   // Selected active plan (dynamically synced with live session metadata such as due flashcards)
   const activePlan = useMemo(() => {
     if (!plans || plans.length === 0) return null;
@@ -855,226 +866,299 @@ export default function PlannerPage() {
       {/* ── CREATE / EDIT PLAN SETUP MODAL ── */}
       {isModalOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="planner-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsModalOpen(false);
+            }
+          }}
           style={{
             position: 'fixed',
             inset: 0,
-            zIndex: 100,
+            zIndex: 1000,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '20px',
-            backgroundColor: 'rgba(0, 0, 0, 0.65)',
+            padding: 'calc(64px + 20px) 16px 20px 16px',
+            backgroundColor: 'rgba(0, 0, 0, 0.7)',
             backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            boxSizing: 'border-box',
           }}
         >
           <div
             className="animate-fade-in-up"
             style={{
               width: '100%',
-              maxWidth: '520px',
-              maxHeight: '90vh',
-              overflowY: 'auto',
+              maxWidth: '540px',
+              maxHeight: 'min(640px, calc(100dvh - 90px))',
+              display: 'flex',
+              flexDirection: 'column',
               borderRadius: '16px',
               border: '1px solid var(--border)',
               backgroundColor: 'var(--surface)',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
-              padding: '28px 24px',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.45)',
+              overflow: 'hidden',
             }}
+            onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+            {/* Modal Header (Sticky / Locked at top) */}
+            <div
+              style={{
+                padding: '18px 22px 14px',
+                borderBottom: '1px solid var(--border)',
+                backgroundColor: 'var(--surface)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                gap: '16px',
+                flexShrink: 0,
+              }}
+            >
               <div>
-                <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text)', margin: 0 }}>
+                <h2
+                  id="planner-modal-title"
+                  style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text)', margin: 0, letterSpacing: '-0.02em' }}
+                >
                   {isEditing ? 'Update Study Plan' : 'Create Exam Study Plan'}
                 </h2>
-                <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '2px 0 0' }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '3px 0 0', lineHeight: 1.4 }}>
                   {isEditing ? 'Adjust exam date, study days, or daily study time.' : 'Set up a focused preparation plan based on your study materials.'}
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: 'var(--text-subtle)', fontSize: '20px', cursor: 'pointer' }}
+                aria-label="Close modal"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--text-subtle)',
+                  fontSize: '22px',
+                  lineHeight: '1',
+                  cursor: 'pointer',
+                  padding: '4px 8px',
+                  borderRadius: '6px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
               >
                 ×
               </button>
             </div>
 
-            {formError && (
+            {/* Modal Form Container */}
+            <form
+              onSubmit={handleSubmitPlan}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                flex: 1,
+                minHeight: 0,
+                overflow: 'hidden',
+              }}
+            >
+              {/* Scrollable Form Body Area */}
               <div
                 style={{
-                  padding: '10px 14px',
-                  borderRadius: '8px',
-                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  color: 'var(--danger)',
-                  fontSize: '12px',
-                  marginBottom: '16px',
+                  flex: 1,
+                  overflowY: 'auto',
+                  padding: '20px 22px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px',
                 }}
               >
-                {formError}
-              </div>
-            )}
+                {formError && (
+                  <div
+                    style={{
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      color: 'var(--danger)',
+                      fontSize: '12px',
+                    }}
+                  >
+                    {formError}
+                  </div>
+                )}
 
-            <form onSubmit={handleSubmitPlan} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {/* Exam Name */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
-                  Exam Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Computer Fundamentals Final Exam"
-                  value={examName}
-                  onChange={(e) => setExamName(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--border)',
-                    backgroundColor: 'var(--surface-2)',
-                    color: 'var(--text)',
-                    fontSize: '13px',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
+                {/* Exam Name */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
+                    Exam Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Computer Fundamentals Final Exam"
+                    value={examName}
+                    onChange={(e) => setExamName(e.target.value)}
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      border: '1px solid var(--border)',
+                      backgroundColor: 'var(--surface-2)',
+                      color: 'var(--text)',
+                      fontSize: '13px',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                </div>
 
-              {/* Exam Date */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
-                  Exam Date
-                </label>
-                <input
-                  type="date"
-                  min={minDate}
-                  value={examDate}
-                  onChange={(e) => setExamDate(e.target.value)}
-                  required
-                  style={{
-                    width: '100%',
-                    padding: '10px 14px',
-                    borderRadius: '8px',
-                    border: '1px solid var(--border)',
-                    backgroundColor: 'var(--surface-2)',
-                    color: 'var(--text)',
-                    fontSize: '13px',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                  }}
-                />
-              </div>
+                {/* Exam Date */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
+                    Exam Date
+                  </label>
+                  <input
+                    type="date"
+                    min={minDate}
+                    value={examDate}
+                    onChange={(e) => setExamDate(e.target.value)}
+                    required
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      border: '1px solid var(--border)',
+                      backgroundColor: 'var(--surface-2)',
+                      color: 'var(--text)',
+                      fontSize: '13px',
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                </div>
 
-              {/* Study Materials Checklist */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
-                  Select Study Materials
-                </label>
-                {sessions.length === 0 ? (
-                  <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0 }}>
-                    No documents uploaded yet. You can still create a plan and attach materials later.
-                  </p>
-                ) : (
-                  <div style={{ maxHeight: '140px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px', padding: '6px', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--surface-2)' }}>
-                    {sessions.map((s) => {
-                      const sid = s.id || s.filename;
-                      const isChecked = selectedSessionIds.includes(sid);
+                {/* Study Materials Checklist */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
+                    Select Study Materials
+                  </label>
+                  {sessions.length === 0 ? (
+                    <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0 }}>
+                      No documents uploaded yet. You can still create a plan and attach materials later.
+                    </p>
+                  ) : (
+                    <div style={{ maxHeight: '130px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px', padding: '6px', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'var(--surface-2)' }}>
+                      {sessions.map((s) => {
+                        const sid = s.id || s.filename;
+                        const isChecked = selectedSessionIds.includes(sid);
+                        return (
+                          <label
+                            key={sid}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                              padding: '6px 8px',
+                              borderRadius: '6px',
+                              backgroundColor: isChecked ? 'var(--surface)' : 'transparent',
+                              cursor: 'pointer',
+                              fontSize: '12px',
+                              color: 'var(--text)',
+                            }}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() => handleToggleSession(sid)}
+                            />
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              {s.filename || 'Untitled document'}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                {/* Daily Study Time */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
+                    Daily Study Time
+                  </label>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginBottom: '8px' }}>
+                    {DAILY_TIME_CHOICES.map((choice) => (
+                      <button
+                        key={choice.value}
+                        type="button"
+                        onClick={() => {
+                          setDailyMinutes(choice.value);
+                          setIsCustomMinutes(false);
+                        }}
+                        style={{
+                          padding: '8px',
+                          borderRadius: '6px',
+                          border: !isCustomMinutes && dailyMinutes === choice.value ? '1px solid var(--accent)' : '1px solid var(--border)',
+                          backgroundColor: !isCustomMinutes && dailyMinutes === choice.value ? 'var(--accent-dim)' : 'var(--surface-2)',
+                          color: !isCustomMinutes && dailyMinutes === choice.value ? 'var(--accent)' : 'var(--text)',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {choice.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Study Days Selector */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
+                    Study Days
+                  </label>
+                  <div style={{ display: 'flex', gap: '4px', justifyContent: 'space-between' }}>
+                    {STUDY_DAYS_DEFAULT.map((day) => {
+                      const isSelected = selectedStudyDays.includes(day);
                       return (
-                        <label
-                          key={sid}
+                        <button
+                          key={day}
+                          type="button"
+                          onClick={() => handleToggleStudyDay(day)}
                           style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '6px 8px',
+                            flex: 1,
+                            padding: '6px 0',
                             borderRadius: '6px',
-                            backgroundColor: isChecked ? 'var(--surface)' : 'transparent',
+                            border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border)',
+                            backgroundColor: isSelected ? 'var(--accent-dim)' : 'var(--surface-2)',
+                            color: isSelected ? 'var(--accent)' : 'var(--text-muted)',
+                            fontSize: '11px',
+                            fontWeight: 700,
                             cursor: 'pointer',
-                            fontSize: '12px',
-                            color: 'var(--text)',
+                            textAlign: 'center',
                           }}
                         >
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => handleToggleSession(sid)}
-                          />
-                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {s.filename || 'Untitled document'}
-                          </span>
-                        </label>
+                          {day}
+                        </button>
                       );
                     })}
                   </div>
-                )}
-              </div>
-
-              {/* Daily Study Time */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
-                  Daily Study Time
-                </label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginBottom: '8px' }}>
-                  {DAILY_TIME_CHOICES.map((choice) => (
-                    <button
-                      key={choice.value}
-                      type="button"
-                      onClick={() => {
-                        setDailyMinutes(choice.value);
-                        setIsCustomMinutes(false);
-                      }}
-                      style={{
-                        padding: '8px',
-                        borderRadius: '6px',
-                        border: !isCustomMinutes && dailyMinutes === choice.value ? '1px solid var(--accent)' : '1px solid var(--border)',
-                        backgroundColor: !isCustomMinutes && dailyMinutes === choice.value ? 'var(--accent-dim)' : 'var(--surface-2)',
-                        color: !isCustomMinutes && dailyMinutes === choice.value ? 'var(--accent)' : 'var(--text)',
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {choice.label}
-                    </button>
-                  ))}
                 </div>
               </div>
 
-              {/* Study Days Selector */}
-              <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
-                  Study Days
-                </label>
-                <div style={{ display: 'flex', gap: '4px', justifyContent: 'space-between' }}>
-                  {STUDY_DAYS_DEFAULT.map((day) => {
-                    const isSelected = selectedStudyDays.includes(day);
-                    return (
-                      <button
-                        key={day}
-                        type="button"
-                        onClick={() => handleToggleStudyDay(day)}
-                        style={{
-                          flex: 1,
-                          padding: '6px 0',
-                          borderRadius: '6px',
-                          border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border)',
-                          backgroundColor: isSelected ? 'var(--accent-dim)' : 'var(--surface-2)',
-                          color: isSelected ? 'var(--accent)' : 'var(--text-muted)',
-                          fontSize: '11px',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          textAlign: 'center',
-                        }}
-                      >
-                        {day}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Submit Buttons */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px', marginTop: '12px' }}>
+              {/* Sticky Modal Footer Actions */}
+              <div
+                style={{
+                  padding: '14px 22px',
+                  borderTop: '1px solid var(--border)',
+                  backgroundColor: 'var(--surface)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
+                  gap: '10px',
+                  flexShrink: 0,
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
